@@ -177,7 +177,7 @@ code{font-family:monospace;font-size:12px;background:var(--bg);padding:1px 5px;b
   <div class="sidebar-progress">
     <div class="prog-label">Overall progress</div>
     <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
-    <div class="prog-count" id="prog-count">0 of 27 lessons</div>
+    <div class="prog-count" id="prog-count">0 of 28 lessons</div>
   </div>
   <nav class="sidebar-nav" id="sidebar-nav"></nav>
 </div>
@@ -209,14 +209,15 @@ const phases = [
       {id:'1d', name:'JavaScript: the nervous system', tags:['concept','no code'], content:'js'},
       {id:'1e', name:'The backend: beyond storage', tags:['concept','no code'], content:'backend'},
       {id:'1f', name:'How frontend & backend talk', tags:['concept','hands-on'], content:'apifetch'},
-      {id:'1g', name:'Phase 1 quiz', tags:['quiz'], content:'quiz1'},
+      {id:'1g', name:'JavaScript vs Python', tags:['concept','no code'], content:'langcomp'},
+      {id:'1h', name:'Phase 1 quiz', tags:['quiz'], content:'quiz1'},
     ]
   },
   { id:2, color:'#1D9E75', bg:'#E1F5EE', weeks:'Weeks 3–4', title:'AI as your co-developer',
     lessons:[
       {id:'2a', name:'Prompting for builders', tags:['AI','hands-on'], content:'prompting'},
       {id:'2b', name:'Your first AI-built webpage', tags:['AI','project'], content:'firstpage'},
-      {id:'2c', name:"Reading code you didn't write", tags:['AI','concept'], content:'readcode'},
+      {id:'2c', name:"Reading code you didn&#39;t write", tags:['AI','concept'], content:'readcode'},
       {id:'2d', name:'When AI gets it wrong', tags:['AI','hands-on'], content:'aiwrong'},
       {id:'2e', name:'Phase 2 quiz', tags:['quiz'], content:'quiz2'},
     ]
@@ -370,7 +371,7 @@ function answer(btn,qnum){
 }
 
 function getContent(l,ph){
-  const map={internet:cInternet,html:cHTML,css:cCSS,js:cJS,backend:cBackend,apifetch:cApiFetch,quiz1:cQuiz1,prompting:cPrompting,firstpage:cFirstPage,readcode:cReadCode,aiwrong:cAIWrong,quiz2:cQuiz2,soon:cSoon};
+  const map={internet:cInternet,html:cHTML,css:cCSS,js:cJS,backend:cBackend,apifetch:cApiFetch,quiz1:cQuiz1,langcomp:cLangComp,prompting:cPrompting,firstpage:cFirstPage,readcode:cReadCode,aiwrong:cAIWrong,quiz2:cQuiz2,soon:cSoon};
   return (map[l.content]||cSoon)(l,ph);
 }
 
@@ -395,12 +396,12 @@ ${stepH(5,'#378ADD','#E6F1FB','Browser — renders','Your browser paints the pag
   <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">HTTP</div><div class="concept-def">The language browsers and servers use to talk to each other.</div></div>
 </div>
 <div class="analogy-card"><div class="analogy-label">Why this matters for marketing</div>
-<div class="analogy-text">When your company's website is "down," it's usually a server problem (step 4). When a page loads slowly, it's steps 3–4. When someone says "the site isn't resolving," they mean step 2. You now know enough to ask the right questions.</div></div>
+<div class="analogy-text">When your company's website is "down," it&#39;s usually a server problem (step 4). When a page loads slowly, it&#39;s steps 3–4. When someone says "the site isn&#39;t resolving," they mean step 2. You now know enough to ask the right questions.</div></div>
 ${nav2('','1b','','Next: HTML')}`;
 }
 
 function cHTML(l,ph){ return lessonHead(l,ph)+`
-<div class="prose">Every webpage is built with HTML at its core. HTML is not a programming language — it's a <em>markup language</em>. It describes structure, like a skeleton.</div>
+<div class="prose">Every webpage is built with HTML at its core. HTML is not a programming language — it&#39;s a <em>markup language</em>. It describes structure, like a skeleton.</div>
 <div class="prose" style="margin-top:10px">Think of a webpage like a body: HTML is the skeleton, CSS is the skin and style, JavaScript is the nervous system.</div>
 <div class="divider"></div>
 <div class="section-label">What an HTML tag looks like</div>
@@ -410,7 +411,7 @@ function cHTML(l,ph){ return lessonHead(l,ph)+`
 </div>
 <div class="prose">Tags are labels that tell the browser what something <em>is</em>. Most come in pairs: an opening tag and a closing tag with a slash.</div>
 <div class="divider"></div>
-<div class="section-label">Tags you'll see everywhere</div>
+<div class="section-label">Tags you&#39;ll see everywhere</div>
 <div class="concept-grid" style="grid-template-columns:1fr 1fr">
   <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">&lt;h1&gt;–&lt;h6&gt;</div><div class="concept-def">Headings. h1 is biggest and most important. One h1 per page — Google uses it for SEO.</div></div>
   <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">&lt;p&gt;</div><div class="concept-def">Paragraph. All body text lives in these.</div></div>
@@ -439,7 +440,7 @@ function cCSS(l,ph){ return lessonHead(l,ph)+`
 </div>
 <div class="prose">You pick a <em>selector</em> (which element to style), then list properties and values. The above says: "Find every h1, make it purple, 36px tall, and bold."</div>
 <div class="divider"></div>
-<div class="section-label">Properties you'll hear about</div>
+<div class="section-label">Properties you&#39;ll hear about</div>
 <div class="concept-grid" style="grid-template-columns:1fr 1fr">
   <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">color</div><div class="concept-def">Text color — by name ("red") or hex code like #FF5733.</div></div>
   <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">font-size</div><div class="concept-def">How big the text is. Usually in pixels (px).</div></div>
@@ -449,13 +450,13 @@ function cCSS(l,ph){ return lessonHead(l,ph)+`
   <div class="concept-card"><div class="concept-term" style="background:#E6F1FB;color:#042C53">display: flex</div><div class="concept-def">The modern way to arrange things side by side. Hugely used in layouts.</div></div>
 </div>
 <div class="analogy-card"><div class="analogy-label">Marketing connection</div>
-<div class="analogy-text">Your brand guidelines are CSS written in English. "Use #1A1916 for headlines, 16px body, 24px padding on cards" — that's CSS. When a designer hands over a Figma file, a developer translates it directly into CSS. You've been specifying CSS your whole career without knowing the word.</div></div>
+<div class="analogy-text">Your brand guidelines are CSS written in English. "Use #1A1916 for headlines, 16px body, 24px padding on cards" — that&#39;s CSS. When a designer hands over a Figma file, a developer translates it directly into CSS. You've been specifying CSS your whole career without knowing the word.</div></div>
 ${nav2('1b','1d','','Next: JavaScript')}`;
 }
 
 function cJS(l,ph){ return lessonHead(l,ph)+`
 <div class="prose">JavaScript is the reason websites feel alive. It's what makes things move, respond, and react when you interact with them.</div>
-<div class="prose" style="margin-top:10px">If HTML is the skeleton and CSS is the appearance, JavaScript is the <em>nervous system</em> — always listening in the background, processing signals, and triggering reactions. This is actually the analogy you came up with yourself after reading the original lesson, and it's more accurate than the one we started with.</div>
+<div class="prose" style="margin-top:10px">If HTML is the skeleton and CSS is the appearance, JavaScript is the <em>nervous system</em> — always listening in the background, processing signals, and triggering reactions. This is actually the analogy you came up with yourself after reading the original lesson, and it&#39;s more accurate than the one we started with.</div>
 <div class="divider"></div>
 <div class="section-label">What JavaScript actually does</div>
 <div class="concept-grid" style="grid-template-columns:1fr 1fr">
@@ -476,21 +477,21 @@ function cJS(l,ph){ return lessonHead(l,ph)+`
 <span class="code-comment">element  listen for this   then do this</span>
 </div>
 <div class="analogy-card"><div class="analogy-label">Marketing connection</div>
-<div class="analogy-text">Every analytics tag you've asked IT to "add to the site" — Google Tag Manager, Meta Pixel, HubSpot tracking — that's JavaScript. Every A/B test, every chatbot, every cookie banner. You've been relying on it for years. Now you know what it is.</div></div>
+<div class="analogy-text">Every analytics tag you&#39;ve asked IT to "add to the site" — Google Tag Manager, Meta Pixel, HubSpot tracking — that&#39;s JavaScript. Every A/B test, every chatbot, every cookie banner. You've been relying on it for years. Now you know what it is.</div></div>
 <div class="analogy-card"><div class="analogy-label">Why "JavaScript" not "Java"?</div>
 <div class="analogy-text">They're completely different languages that share a name for historical marketing reasons from the 1990s. Java builds apps and back-end systems. JavaScript runs in browsers. When your colleague says "JS," they never mean Java. Don't let the name confuse you.</div></div>
 ${nav2('1c','1e','','Next: The backend')}`;
 }
 
 function cBackend(l,ph){ return lessonHead(l,ph)+`
-<div class="prose">So far you've learned about the frontend — everything the user sees. But every serious web application has a second half that lives completely out of sight: the <em>backend</em>.</div>
-<div class="prose" style="margin-top:10px">When you first heard "server," you probably thought: storage. A place where files live. That's partly true — but it's a small part of what a backend actually does.</div>
+<div class="prose">So far you&#39;ve learned about the frontend — everything the user sees. But every serious web application has a second half that lives completely out of sight: the <em>backend</em>.</div>
+<div class="prose" style="margin-top:10px">When you first heard "server," you probably thought: storage. A place where files live. That's partly true — but it&#39;s a small part of what a backend actually does.</div>
 <div class="divider"></div>
 <div class="section-label">What a backend actually does</div>
 <div class="concept-grid" style="grid-template-columns:1fr 1fr">
   <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">Stores data</div><div class="concept-def">Yes, this part is true. User accounts, posts, orders, messages — all stored in databases the backend controls.</div></div>
   <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">Processes logic</div><div class="concept-def">"Does this user have permission to see this?" "Is this payment valid?" "What are the top 10 posts for this person?" The backend makes these decisions.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">Handles authentication</div><div class="concept-def">When you log in, the backend checks your password, creates a session, and decides what you're allowed to access.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">Handles authentication</div><div class="concept-def">When you log in, the backend checks your password, creates a session, and decides what you&#39;re allowed to access.</div></div>
   <div class="concept-card"><div class="concept-term" style="background:#FBEAF0;color:#4B1528">Sends emails & notifications</div><div class="concept-def">That "Welcome to our platform" email? The backend sent it, triggered by your registration action.</div></div>
   <div class="concept-card"><div class="concept-term" style="background:#FAEEDA;color:#633806">Connects to other services</div><div class="concept-def">The backend talks to Stripe for payments, Twilio for SMS, OpenAI for AI features — all behind the scenes.</div></div>
   <div class="concept-card"><div class="concept-term" style="background:#E6F1FB;color:#042C53">Protects sensitive data</div><div class="concept-def">Passwords, credit cards, private info — none of this ever touches the frontend. The backend keeps it safe, server-side.</div></div>
@@ -506,7 +507,7 @@ function cBackend(l,ph){ return lessonHead(l,ph)+`
   <div class="concept-card" style="border-color:#5DCAA5"><div class="concept-term" style="background:#E1F5EE;color:#085041">Backend</div><div class="concept-def">Lives on a server. The user never sees it. Built with languages like Python, Node.js, Ruby. Handles logic, data, security.</div></div>
 </div>
 <div class="analogy-card"><div class="analogy-label">Marketing connection</div>
-<div class="analogy-text">When you fill out a lead form and instantly get a confirmation email, a CRM entry, and a Slack notification to your sales team — that's a backend workflow running. When your campaign dashboard shows real-time conversions, a backend is querying a database and sending that number to your screen. You've been the beneficiary of backend work your whole career.</div></div>
+<div class="analogy-text">When you fill out a lead form and instantly get a confirmation email, a CRM entry, and a Slack notification to your sales team — that&#39;s a backend workflow running. When your campaign dashboard shows real-time conversions, a backend is querying a database and sending that number to your screen. You've been the beneficiary of backend work your whole career.</div></div>
 ${nav2('1d','1f','','Next: How they talk')}`;
 }
 
@@ -516,7 +517,7 @@ function cApiFetch(l,ph){ return lessonHead(l,ph)+`
 <div class="divider"></div>
 <div class="section-label">What an API is</div>
 <div class="analogy-card"><div class="analogy-label">The restaurant analogy, extended</div>
-<div class="analogy-text">An API (Application Programming Interface) is like the menu and the waiter combined. The kitchen (backend) can do many things — but it only accepts orders in a specific format, through the waiter. The menu tells you what you can ask for and how to ask for it. You can't walk into the kitchen directly — you go through the waiter. That's an API.</div></div>
+<div class="analogy-text">An API (Application Programming Interface) is like the menu and the waiter combined. The kitchen (backend) can do many things — but it only accepts orders in a specific format, through the waiter. The menu tells you what you can ask for and how to ask for it. You can&#39;t walk into the kitchen directly — you go through the waiter. That's an API.</div></div>
 <div class="divider"></div>
 <div class="section-label">What a real API call looks like</div>
 <div class="prose">Here's what happens when you scroll Instagram and new posts appear — no page reload, just fresh content:</div>
@@ -528,7 +529,7 @@ function cApiFetch(l,ph){ return lessonHead(l,ph)+`
 &nbsp;&nbsp;});<br>
 <span class="code-comment">go get this URL    when data arrives, do this</span>
 </div>
-<div class="prose">You don't need to write this yet — just notice it reads almost like English. "Go fetch this URL, and when the data comes back, do something with it."</div>
+<div class="prose">You don&#39;t need to write this yet — just notice it reads almost like English. "Go fetch this URL, and when the data comes back, do something with it."</div>
 <div class="divider"></div>
 <div class="section-label">The full picture</div>
 <div class="steps-flow">
@@ -540,9 +541,92 @@ ${stepH(4,'#378ADD','#E6F1FB','JS updates page','Browser updates what you see','
 <div class="divider"></div>
 <div class="section-label">Why this matters for your project</div>
 <div class="analogy-card"><div class="analogy-label">This is how AI gets into apps</div>
-<div class="analogy-text">When your colleague adds a "summarise this" button powered by AI, JavaScript is sending a fetch request to an AI API (like Claude's or OpenAI's), receiving the response, and displaying it on screen. The "AI" is just a backend someone else built — your app just calls it. In Phase 2, you'll do exactly this with Claude's API. This is the moment it all connects.</div></div>
-${nav2('1e','1g','','Take the Phase 1 quiz')}`;
+<div class="analogy-text">When your colleague adds a "summarise this" button powered by AI, JavaScript is sending a fetch request to an AI API (like Claude's or OpenAI&#39;s), receiving the response, and displaying it on screen. The "AI" is just a backend someone else built — your app just calls it. In Phase 2, you&#39;ll do exactly this with Claude's API. This is the moment it all connects.</div></div>
+${nav2('1e','1g','','Next: JS vs Python')}`;
 }
+
+
+function cLangComp(l,ph){ return lessonHead(l,ph)+`
+<div class="prose">By now you&#39;ve heard JavaScript mentioned constantly. And if you&#39;ve spent any time reading about AI or data, you&#39;ve probably also heard Python. These are the two most talked-about languages in tech right now — and understanding what each one does (and doesn&#39;t do) is genuinely useful, even if you never write a line of either.</div>
+<div class="divider"></div>
+<div class="section-label">The one-line summary of each</div>
+<div class="concept-grid" style="grid-template-columns:1fr 1fr">
+  <div class="concept-card" style="border-color:#AFA9EC">
+    <div class="concept-term" style="background:#EEEDFE;color:#3C3489">JavaScript</div>
+    <div class="concept-def">The language of the web. The only language that runs natively inside browsers. If something moves, reacts, or updates on a webpage — it&#39;s JavaScript. Also runs on backends via Node.js, but its real home is the browser.</div>
+  </div>
+  <div class="concept-card" style="border-color:#5DCAA5">
+    <div class="concept-term" style="background:#E1F5EE;color:#085041">Python</div>
+    <div class="concept-def">The language of data, AI, and automation. Can&#39;t run in browsers at all — it lives on servers and computers. The dominant language for machine learning, data analysis, and building AI models. Clean and readable syntax makes it popular for beginners.</div>
+  </div>
+</div>
+<div class="divider"></div>
+<div class="section-label">Where each one lives</div>
+<div class="concept-grid" style="grid-template-columns:1fr 1fr 1fr">
+  <div class="concept-card">
+    <div class="concept-term" style="background:#F1EFE8;color:#444441">Use case</div>
+    <div class="concept-def" style="font-weight:500;margin-bottom:4px">JavaScript</div>
+    <div class="concept-def">Python</div>
+  </div>
+  <div class="concept-card">
+    <div class="concept-term" style="background:#EEEDFE;color:#3C3489">Browser frontend</div>
+    <div class="concept-def">✅ Only option — no alternative exists</div>
+    <div class="concept-def" style="margin-top:6px">❌ Cannot run in browsers</div>
+  </div>
+  <div class="concept-card">
+    <div class="concept-term" style="background:#E1F5EE;color:#085041">Backend server</div>
+    <div class="concept-def">✅ Yes, via Node.js</div>
+    <div class="concept-def" style="margin-top:6px">✅ Very common choice</div>
+  </div>
+  <div class="concept-card">
+    <div class="concept-term" style="background:#FAEEDA;color:#633806">AI &amp; machine learning</div>
+    <div class="concept-def">🔸 Rarely used</div>
+    <div class="concept-def" style="margin-top:6px">✅ The dominant language — almost exclusively</div>
+  </div>
+  <div class="concept-card">
+    <div class="concept-term" style="background:#FAECE7;color:#4A1B0C">Data analysis</div>
+    <div class="concept-def">🔸 Possible but uncommon</div>
+    <div class="concept-def" style="margin-top:6px">✅ The standard tool — libraries like Pandas, NumPy</div>
+  </div>
+  <div class="concept-card">
+    <div class="concept-term" style="background:#E6F1FB;color:#042C53">Automation scripts</div>
+    <div class="concept-def">✅ Yes, with Node.js</div>
+    <div class="concept-def" style="margin-top:6px">✅ Python is extremely popular for this</div>
+  </div>
+</div>
+<div class="divider"></div>
+<div class="section-label">What they actually look like</div>
+<div class="prose">Here&#39;s the same simple task in both languages — adding two numbers and showing the result. Notice how readable both are:</div>
+<div class="code-block" style="margin-bottom:8px">
+<span style="color:#6B6860">// JavaScript</span><br>
+const <span style="color:#7F77DD">result</span> = <span style="color:#EF9F27">10</span> + <span style="color:#EF9F27">5</span>;<br>
+<span style="color:#1D9E75">console</span>.log(<span style="color:#EF9F27">'The answer is '</span> + result);<br>
+<span class="code-comment">→ The answer is 15</span>
+</div>
+<div class="code-block">
+<span style="color:#6B6860"># Python</span><br>
+<span style="color:#7F77DD">result</span> = <span style="color:#EF9F27">10</span> + <span style="color:#EF9F27">5</span><br>
+<span style="color:#1D9E75">print</span>(<span style="color:#EF9F27">'The answer is '</span> + str(result))<br>
+<span class="code-comment">→ The answer is 15</span>
+</div>
+<div class="prose" style="margin-top:12px">They look almost identical for simple things. The differences become more pronounced in complex programs — but at this stage, what matters is knowing <em>when</em> to use each, not <em>how</em> to write them.</div>
+<div class="divider"></div>
+<div class="section-label">The real-world rule of thumb</div>
+<div class="analogy-card">
+  <div class="analogy-label">How to think about it</div>
+  <div class="analogy-text">If it runs in a browser or on a webpage — JavaScript is involved, always. If it touches AI, data, or heavy backend logic — it&#39;s almost certainly Python. Most modern products use both: JavaScript for the interface the user sees, Python powering the intelligence behind it. Claude, for example, has a JavaScript frontend (the chat interface you&#39;re using right now) and Python-based AI models running on the backend.</div>
+</div>
+<div class="divider"></div>
+<div class="section-label">A third one worth knowing: Node.js</div>
+<div class="analogy-card">
+  <div class="analogy-label">What is Node.js?</div>
+  <div class="analogy-text">Node.js is not a new language — it&#39;s JavaScript running on a server instead of a browser. Invented in 2009, it let developers use JavaScript for backend work too, not just frontend. This is why some teams use JavaScript for everything (frontend + backend), while others use JS for frontend and Python for backend. Both are valid. Node.js is why you&#39;ll sometimes hear "full-stack JavaScript" — one language, both sides.</div>
+</div>
+<div class="analogy-card">
+  <div class="analogy-label">Marketing connection</div>
+  <div class="analogy-text">When your data team talks about "running a Python script" to analyze campaign data — that&#39;s Python doing what it does best. When your developer talks about "the JS bundle" or "the React app" — that&#39;s JavaScript. When someone mentions "our Node backend" — that&#39;s JavaScript on the server. You now have enough vocabulary to follow these conversations and ask the right questions.</div>
+</div>
+${nav2('1f','1h','','Take the Phase 1 quiz')}`;}
 
 function cQuiz1(l,ph){ return lessonHead(l,ph)+`
 <div class="prose" style="margin-bottom:22px">Seven questions across everything in Phase 1. This is your checkpoint before Phase 2.</div>
@@ -581,14 +665,14 @@ function cQuiz1(l,ph){ return lessonHead(l,ph)+`
 </div>
 
 <div class="quiz-block">
-<div class="quiz-q">4. A developer says "the tracking pixel isn't firing." What kind of code is a tracking pixel?</div>
+<div class="quiz-q">4. A developer says "the tracking pixel isn&#39;t firing." What kind of code is a tracking pixel?</div>
 <div class="quiz-options">
   <button class="quiz-opt" data-correct="false" onclick="answer(this,4)"><span class="quiz-letter">A</span>HTML — a structural element</button>
   <button class="quiz-opt" data-correct="false" onclick="answer(this,4)"><span class="quiz-letter">B</span>CSS — a visual element</button>
   <button class="quiz-opt" data-correct="true" onclick="answer(this,4)"><span class="quiz-letter">C</span>JavaScript — runs in background and sends data to a server</button>
 </div>
 <div class="quiz-feedback ok" id="fb4ok">Exactly. Meta Pixel, GA4, GTM — all JavaScript running silently and sending event data to analytics servers.</div>
-<div class="quiz-feedback ko" id="fb4ko">Tracking pixels are JavaScript — they fire silently in the background and send data to external servers. CSS and HTML can't do that.</div>
+<div class="quiz-feedback ko" id="fb4ko">Tracking pixels are JavaScript — they fire silently in the background and send data to external servers. CSS and HTML can&#39;t do that.</div>
 </div>
 
 <div class="quiz-block">
@@ -596,7 +680,7 @@ function cQuiz1(l,ph){ return lessonHead(l,ph)+`
 <div class="quiz-options">
   <button class="quiz-opt" data-correct="false" onclick="answer(this,5)"><span class="quiz-letter">A</span>Showing a popup when a user clicks a button</button>
   <button class="quiz-opt" data-correct="false" onclick="answer(this,5)"><span class="quiz-letter">B</span>Changing the color of a button on hover</button>
-  <button class="quiz-opt" data-correct="true" onclick="answer(this,5)"><span class="quiz-letter">C</span>Checking if a user's password is correct</button>
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,5)"><span class="quiz-letter">C</span>Checking if a user&#39;s password is correct</button>
 </div>
 <div class="quiz-feedback ok" id="fb5ok">Right. Password checking must happen on the backend — you'd never trust the browser with that. Security-sensitive logic always lives server-side.</div>
 <div class="quiz-feedback ko" id="fb5ko">Password checking is a backend job. Sensitive logic must live server-side — you never expose that to the browser.</div>
@@ -610,7 +694,7 @@ function cQuiz1(l,ph){ return lessonHead(l,ph)+`
   <button class="quiz-opt" data-correct="false" onclick="answer(this,6)"><span class="quiz-letter">C</span>A tool for designing user interfaces</button>
 </div>
 <div class="quiz-feedback ok" id="fb6ok">Exactly. The menu + waiter between your app and the kitchen. It defines what you can ask for and how.</div>
-<div class="quiz-feedback ko" id="fb6ko">An API is the defined interface between frontend and backend — what you can ask for, and how to ask for it. Like a menu and waiter for the server's kitchen.</div>
+<div class="quiz-feedback ko" id="fb6ko">An API is the defined interface between frontend and backend — what you can ask for, and how to ask for it. Like a menu and waiter for the server&#39;s kitchen.</div>
 </div>
 
 <div class="quiz-block">
@@ -620,8 +704,8 @@ function cQuiz1(l,ph){ return lessonHead(l,ph)+`
   <button class="quiz-opt" data-correct="true" onclick="answer(this,7)"><span class="quiz-letter">B</span>JavaScript sends your text to an AI API, receives the response, and displays it</button>
   <button class="quiz-opt" data-correct="false" onclick="answer(this,7)"><span class="quiz-letter">C</span>The HTML reads the text and generates a summary</button>
 </div>
-<div class="quiz-feedback ok" id="fb7ok">Exactly right — and this is exactly what you'll build in Phase 2. JS fetches an AI API, gets a response, displays it. That's the whole trick.</div>
-<div class="quiz-feedback ko" id="fb7ko">JavaScript sends a fetch request to an AI API (like Claude's), receives the AI's response, and updates the page. You'll build this in Phase 2.</div>
+<div class="quiz-feedback ok" id="fb7ok">Exactly right — and this is exactly what you&#39;ll build in Phase 2. JS fetches an AI API, gets a response, displays it. That's the whole trick.</div>
+<div class="quiz-feedback ko" id="fb7ko">JavaScript sends a fetch request to an AI API (like Claude's), receives the AI&#39;s response, and updates the page. You'll build this in Phase 2.</div>
 </div>
 
 <div class="mark-done-wrap">
@@ -632,11 +716,11 @@ function cQuiz1(l,ph){ return lessonHead(l,ph)+`
 
 /* ══ PHASE 2 LESSONS ══ */
 function cPrompting(l,ph){ return lessonHead(l,ph)+`
-<div class="prose">You already know how to use AI for chat — asking questions and getting answers. But prompting for building is a completely different skill. It's the difference between asking a contractor "what do you think of my house?" and saying "here's the blueprint, build this room."</div>
+<div class="prose">You already know how to use AI for chat — asking questions and getting answers. But prompting for building is a completely different skill. It's the difference between asking a contractor "what do you think of my house?" and saying "here&#39;s the blueprint, build this room."</div>
 <div class="divider"></div>
 <div class="section-label">The key mindset shift</div>
 <div class="analogy-card"><div class="analogy-label">From user to director</div>
-<div class="analogy-text">When you prompt AI to build something, you are the director and AI is the crew. A good director doesn't say "make something nice." They say: here's the scene, here's the mood, here are the constraints, here's what success looks like. The more specific your brief, the better the output.</div></div>
+<div class="analogy-text">When you prompt AI to build something, you are the director and AI is the crew. A good director doesn&#39;t say "make something nice." They say: here&#39;s the scene, here&#39;s the mood, here are the constraints, here&#39;s what success looks like. The more specific your brief, the better the output.</div></div>
 <div class="divider"></div>
 <div class="section-label">The anatomy of a builder prompt</div>
 <div class="concept-grid" style="grid-template-columns:1fr 1fr">
@@ -661,26 +745,26 @@ purple accent color (#7F77DD). No frameworks."
 <div class="section-label">Iteration is the real skill</div>
 <div class="prose">The first output is never the final product. Great prompting is a conversation: you get a result, you react specifically ("the button color is wrong, make it #7F77DD and increase the font size to 16px"), and you refine. Each round gets closer. Three specific iterations beat one perfect mega-prompt.</div>
 <div class="analogy-card"><div class="analogy-label">Marketing connection</div>
-<div class="analogy-text">You already write briefs for designers and copywriters. Prompting AI is the same skill — you're just briefing a very fast, very literal collaborator who needs more detail than a human would. The better your brief, the better the output. Everything you know about writing creative briefs transfers directly.</div></div>
+<div class="analogy-text">You already write briefs for designers and copywriters. Prompting AI is the same skill — you&#39;re just briefing a very fast, very literal collaborator who needs more detail than a human would. The better your brief, the better the output. Everything you know about writing creative briefs transfers directly.</div></div>
 ${nav2('1g','2b','','Next: Build your first page')}`;
 }
 
 function cFirstPage(l,ph){ return lessonHead(l,ph)+`
-<div class="prose">This is the lesson where you stop reading and start building. You're going to describe something in plain English, and together we'll generate a working webpage that you'll publish live.</div>
+<div class="prose">This is the lesson where you stop reading and start building. You're going to describe something in plain English, and together we&#39;ll generate a working webpage that you&#39;ll publish live.</div>
 <div class="divider"></div>
-<div class="section-label">What you'll build</div>
+<div class="section-label">What you&#39;ll build</div>
 <div class="analogy-card"><div class="analogy-label">Your brief</div>
-<div class="analogy-text">A simple one-page "about" for your learning project. It should introduce what you're building, why, and have a link to your learning app. Think of it as a cover page for your whole program. Something you could actually show your team.</div></div>
+<div class="analogy-text">A simple one-page "about" for your learning project. It should introduce what you&#39;re building, why, and have a link to your learning app. Think of it as a cover page for your whole program. Something you could actually show your team.</div></div>
 <div class="divider"></div>
 <div class="section-label">The process</div>
 <div class="steps-flow">
-${stepH(1,'#1D9E75','#E1F5EE','Brief','Write what you want in plain English','Open a new chat with Claude. Describe your page: what it's for, who reads it, what sections it needs, what colors/style you want. Use the strong prompt format from lesson 2a.','Don\'t worry about being "technical." Just be specific.',false)}
+${stepH(1,'#1D9E75','#E1F5EE','Brief','Write what you want in plain English','Open a new chat with Claude. Describe your page: what it&#39;s for, who reads it, what sections it needs, what colors/style you want. Use the strong prompt format from lesson 2a.','Don\'t worry about being "technical." Just be specific.',false)}
 ${stepH(2,'#7F77DD','#EEEDFE','Generate','Get your first version','Claude will produce a full HTML file. Copy it, save it as a new file (e.g. <code>about.html</code>), open it in your browser. Does it look right?','First drafts are starting points, not final answers.',false)}
 ${stepH(3,'#D85A30','#FAECE7','Iterate','Refine with specific feedback','Tell Claude exactly what to change. "The heading is too big." "Add a button that links to my app." "Make the background off-white like #F7F5F0." One change at a time.','Specific feedback = better results. Every time.',false)}
 ${stepH(4,'#378ADD','#E6F1FB','Deploy','Upload it to your GitHub repo','Upload your <code>about.html</code> to your <code>tech-ai-learning-app</code> repository. It will be live at your GitHub Pages URL + /about.html','You\'ve shipped your second page.',true)}
 </div>
 <div class="analogy-card"><div class="analogy-label">The key lesson here</div>
-<div class="analogy-text">You are the product thinker. Claude is the implementation layer. Your job is never to write code from scratch — it's to know what you want, describe it clearly, review the output critically, and direct the next iteration. That's a real and valuable skill, and it's exactly what senior people in tech do.</div></div>
+<div class="analogy-text">You are the product thinker. Claude is the implementation layer. Your job is never to write code from scratch — it&#39;s to know what you want, describe it clearly, review the output critically, and direct the next iteration. That's a real and valuable skill, and it&#39;s exactly what senior people in tech do.</div></div>
 <div class="mark-done-wrap">
   <button class="btn primary" onclick="markDone()">Mark complete — I built my page</button>
   <button class="btn" onclick="openLesson('2c')">Next lesson →</button>
@@ -688,14 +772,14 @@ ${stepH(4,'#378ADD','#E6F1FB','Deploy','Upload it to your GitHub repo','Upload y
 }
 
 function cReadCode(l,ph){ return lessonHead(l,ph)+`
-<div class="prose">AI will generate a lot of code for you. You don't need to write it — but you do need to be able to read it well enough to know if it's doing what you asked, spot obvious problems, and direct improvements.</div>
+<div class="prose">AI will generate a lot of code for you. You don&#39;t need to write it — but you do need to be able to read it well enough to know if it&#39;s doing what you asked, spot obvious problems, and direct improvements.</div>
 <div class="prose" style="margin-top:10px">This lesson is about building your code literacy — the ability to read unfamiliar code with enough confidence to act on it.</div>
 <div class="divider"></div>
 <div class="section-label">The three questions to ask any code</div>
 <div class="concept-grid" style="grid-template-columns:1fr">
   <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">1. What is this file trying to do?</div><div class="concept-def">Read the top-level structure. Is it HTML? JavaScript? What does the overall shape tell you about its purpose? Don't read line by line — read like a document, skimming for the big picture first.</div></div>
   <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">2. What are the main sections?</div><div class="concept-def">HTML has a head and body. JavaScript has functions. CSS has selectors. Find the sections and label them mentally. Comments (lines starting with // or &lt;!-- --&gt;) are often signposts written for exactly this purpose.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">3. Does anything look obviously wrong?</div><div class="concept-def">Unclosed tags. Missing brackets. A function that's called but never defined. You don't need to be an expert — just look for structural weirdness. If something feels off, ask Claude "is this correct, and why?"</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">3. Does anything look obviously wrong?</div><div class="concept-def">Unclosed tags. Missing brackets. A function that&#39;s called but never defined. You don&#39;t need to be an expert — just look for structural weirdness. If something feels off, ask Claude "is this correct, and why?"</div></div>
 </div>
 <div class="divider"></div>
 <div class="section-label">Reading a real snippet</div>
@@ -711,32 +795,32 @@ function <span style="color:#7F77DD">submitForm</span>() {<br>
 <span class="code-comment">grab email field   send to backend   as JSON data</span>
 </div>
 <div class="prose">Even without knowing JavaScript deeply, you can read this: "get the email, send it somewhere, as a POST request." If AI generated this and you wanted to also send a name field, you could describe exactly what to change.</div>
-<div class="analogy-card"><div class="analogy-label">The skill you're actually building</div>
-<div class="analogy-text">You don't need to be a developer to work effectively with code. You need to be a good editor — able to read a draft, understand its intent, and give precise feedback. Great editors don't write the book, but a bad editor produces a bad book. Be a great editor of AI-generated code.</div></div>
+<div class="analogy-card"><div class="analogy-label">The skill you&#39;re actually building</div>
+<div class="analogy-text">You don&#39;t need to be a developer to work effectively with code. You need to be a good editor — able to read a draft, understand its intent, and give precise feedback. Great editors don&#39;t write the book, but a bad editor produces a bad book. Be a great editor of AI-generated code.</div></div>
 ${nav2('2b','2d','','Next: When AI gets it wrong')}`;
 }
 
 function cAIWrong(l,ph){ return lessonHead(l,ph)+`
-<div class="prose">AI is a remarkably capable collaborator — but it's also confidently wrong, sometimes. It hallucinates functions that don't exist, misunderstands your requirements, generates code that looks right but doesn't work, and occasionally forgets something you told it three messages ago.</div>
+<div class="prose">AI is a remarkably capable collaborator — but it&#39;s also confidently wrong, sometimes. It hallucinates functions that don&#39;t exist, misunderstands your requirements, generates code that looks right but doesn&#39;t work, and occasionally forgets something you told it three messages ago.</div>
 <div class="prose" style="margin-top:10px">Knowing how to handle this is as important as knowing how to prompt well in the first place.</div>
 <div class="divider"></div>
 <div class="section-label">The most common AI mistakes</div>
 <div class="concept-grid" style="grid-template-columns:1fr 1fr">
-  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">Confident hallucination</div><div class="concept-def">AI invents a library, function, or API that doesn't exist — and sounds completely certain. Always test code before shipping it. If it references something unfamiliar, Google it.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">Confident hallucination</div><div class="concept-def">AI invents a library, function, or API that doesn&#39;t exist — and sounds completely certain. Always test code before shipping it. If it references something unfamiliar, Google it.</div></div>
   <div class="concept-card"><div class="concept-term" style="background:#FBEAF0;color:#4B1528">Scope drift</div><div class="concept-def">You asked for a simple button. AI gave you a full component system with 200 lines of code. AI often over-engineers. Add "keep it simple" and "minimal code" to your prompts.</div></div>
   <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">Context amnesia</div><div class="concept-def">In a long conversation, AI forgets earlier requirements. If behavior changes mid-thread, restate your constraints: "Remember: no external libraries, single HTML file."</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">Technically correct, actually wrong</div><div class="concept-def">The code runs without errors but doesn't do what you wanted. This happens when your prompt was ambiguous. Be more specific — or show AI the output and say "this is wrong because..."</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">Technically correct, actually wrong</div><div class="concept-def">The code runs without errors but doesn&#39;t do what you wanted. This happens when your prompt was ambiguous. Be more specific — or show AI the output and say "this is wrong because..."</div></div>
 </div>
 <div class="divider"></div>
 <div class="section-label">How to steer AI back on track</div>
 <div class="steps-flow">
-${stepH(1,'#7F77DD','#EEEDFE','Describe the symptom','Tell AI what's wrong specifically','"The button doesn\'t change color when I click it." Not: "it\'s broken." Specific symptoms get specific fixes.','Vague feedback = vague fixes.',false)}
+${stepH(1,'#7F77DD','#EEEDFE','Describe the symptom','Tell AI what&#39;s wrong specifically','"The button doesn\'t change color when I click it." Not: "it\'s broken." Specific symptoms get specific fixes.','Vague feedback = vague fixes.',false)}
 ${stepH(2,'#1D9E75','#E1F5EE','Show the evidence','Paste the error message or wrong output','Error messages look scary but are incredibly useful. Paste them directly. AI is very good at reading error messages and fixing the root cause.','Error messages are clues, not failures.',false)}
 ${stepH(3,'#D85A30','#FAECE7','Restate constraints','Remind AI of what matters','"Remember this must be a single HTML file with no external libraries. Now fix just the button color issue." Narrow the scope explicitly.','"Just fix X, don\'t change anything else."',false)}
 ${stepH(4,'#378ADD','#E6F1FB','Start fresh if needed','New conversation, same goal','If a thread gets too tangled, start a new chat. Paste in your best working version and say "starting from this, I need to add X." Clean context = cleaner output.','A fresh start is not a failure.',true)}
 </div>
 <div class="analogy-card"><div class="analogy-label">The right mental model</div>
-<div class="analogy-text">Think of AI like a brilliant but very literal new hire who's brilliant at execution and terrible at reading your mind. They need clear briefs, specific feedback, and occasional reminders of the big picture. The better you get at giving those, the fewer mistakes you'll see — and the faster you'll fix the ones that happen.</div></div>
+<div class="analogy-text">Think of AI like a brilliant but very literal new hire who's brilliant at execution and terrible at reading your mind. They need clear briefs, specific feedback, and occasional reminders of the big picture. The better you get at giving those, the fewer mistakes you&#39;ll see — and the faster you&#39;ll fix the ones that happen.</div></div>
 ${nav2('2c','2e','','Take the Phase 2 quiz')}`;
 }
 
@@ -748,10 +832,10 @@ function cQuiz2(l,ph){ return lessonHead(l,ph)+`
 <div class="quiz-options">
   <button class="quiz-opt" data-correct="false" onclick="answer(this,1)"><span class="quiz-letter">A</span>Building prompts need to be shorter and simpler</button>
   <button class="quiz-opt" data-correct="true" onclick="answer(this,1)"><span class="quiz-letter">B</span>Building prompts need context, specifics, constraints, and desired format</button>
-  <button class="quiz-opt" data-correct="false" onclick="answer(this,1)"><span class="quiz-letter">C</span>There's no real difference — good prompts work for both</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,1)"><span class="quiz-letter">C</span>There&#39;s no real difference — good prompts work for both</button>
 </div>
 <div class="quiz-feedback ok" id="fb1ok">Exactly. Builder prompts are briefs — context, specifics, constraints, format. The more precise, the better the output.</div>
-<div class="quiz-feedback ko" id="fb1ko">Builder prompts need a full brief: what it's for, exactly what you want, what it must NOT do, and what format the output should be in.</div>
+<div class="quiz-feedback ko" id="fb1ko">Builder prompts need a full brief: what it&#39;s for, exactly what you want, what it must NOT do, and what format the output should be in.</div>
 </div>
 
 <div class="quiz-block">
@@ -777,21 +861,21 @@ function cQuiz2(l,ph){ return lessonHead(l,ph)+`
 </div>
 
 <div class="quiz-block">
-<div class="quiz-q">4. AI gives you code that runs without errors but doesn't do what you wanted. What happened?</div>
+<div class="quiz-q">4. AI gives you code that runs without errors but doesn&#39;t do what you wanted. What happened?</div>
 <div class="quiz-options">
   <button class="quiz-opt" data-correct="false" onclick="answer(this,4)"><span class="quiz-letter">A</span>AI made a technical mistake in the code</button>
   <button class="quiz-opt" data-correct="true" onclick="answer(this,4)"><span class="quiz-letter">B</span>Your prompt was probably ambiguous — AI built what it understood, not what you meant</button>
   <button class="quiz-opt" data-correct="false" onclick="answer(this,4)"><span class="quiz-letter">C</span>The code is actually correct — you misread the requirements</button>
 </div>
-<div class="quiz-feedback ok" id="fb4ok">Yes. "Technically correct, actually wrong" almost always means an ambiguous brief. Show AI the output and say exactly what's wrong about it.</div>
-<div class="quiz-feedback ko" id="fb4ko">If it runs but does the wrong thing, the prompt was ambiguous. AI built what it understood. Show it the output and say specifically what's wrong.</div>
+<div class="quiz-feedback ok" id="fb4ok">Yes. "Technically correct, actually wrong" almost always means an ambiguous brief. Show AI the output and say exactly what&#39;s wrong about it.</div>
+<div class="quiz-feedback ko" id="fb4ko">If it runs but does the wrong thing, the prompt was ambiguous. AI built what it understood. Show it the output and say specifically what&#39;s wrong.</div>
 </div>
 
 <div class="quiz-block">
 <div class="quiz-q">5. Halfway through a long AI conversation, it starts ignoring a constraint you set at the start. What do you do?</div>
 <div class="quiz-options">
   <button class="quiz-opt" data-correct="true" onclick="answer(this,5)"><span class="quiz-letter">A</span>Restate the constraint explicitly: "Remember: single HTML file, no external libraries"</button>
-  <button class="quiz-opt" data-correct="false" onclick="answer(this,5)"><span class="quiz-letter">B</span>Give up — AI can't hold context in long conversations</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,5)"><span class="quiz-letter">B</span>Give up — AI can&#39;t hold context in long conversations</button>
   <button class="quiz-opt" data-correct="false" onclick="answer(this,5)"><span class="quiz-letter">C</span>Start over from a new conversation immediately</button>
 </div>
 <div class="quiz-feedback ok" id="fb5ok">Exactly right. AI has context amnesia in long threads. Restating constraints explicitly usually snaps it back. Start fresh only if the thread is totally derailed.</div>
@@ -806,7 +890,7 @@ function cQuiz2(l,ph){ return lessonHead(l,ph)+`
   <button class="quiz-opt" data-correct="true" onclick="answer(this,6)"><span class="quiz-letter">C</span>To direct, review, and iterate — you are the product thinker, AI is the implementation layer</button>
 </div>
 <div class="quiz-feedback ok" id="fb6ok">Perfectly put. You bring the vision, judgment, and taste. AI brings the speed and execution. That division is the whole game.</div>
-<div class="quiz-feedback ko" id="fb6ko">Your job is to direct: know what you want, brief AI clearly, review the output critically, and iterate. That's a real skill — and it's yours.</div>
+<div class="quiz-feedback ko" id="fb6ko">Your job is to direct: know what you want, brief AI clearly, review the output critically, and iterate. That's a real skill — and it&#39;s yours.</div>
 </div>
 
 <div class="mark-done-wrap">
