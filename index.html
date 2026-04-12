@@ -9,39 +9,29 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#F7F5F0;
-  --surface:#FFFFFF;
-  --sidebar:#1A1916;
-  --sidebar-text:#C8C4B8;
-  --sidebar-muted:#6B6860;
-  --accent:#7F77DD;
-  --accent-light:#EEEDFE;
-  --text:#1A1916;
-  --text-muted:#6B6860;
-  --border:#E8E4DC;
+  --bg:#F7F5F0;--surface:#FFFFFF;--sidebar:#1A1916;
+  --sidebar-text:#C8C4B8;--sidebar-muted:#6B6860;
+  --accent:#7F77DD;--accent-light:#EEEDFE;
+  --text:#1A1916;--text-muted:#6B6860;--border:#E8E4DC;
 }
-html,body{height:100%;overflow:hidden;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);}
 code{font-family:monospace;font-size:12px;background:var(--bg);padding:1px 5px;border-radius:3px;border:1px solid var(--border);}
 
-/* APP LAYOUT */
 .app{display:flex;height:100vh;overflow:hidden;}
 
 /* SIDEBAR */
-.sidebar{width:268px;flex-shrink:0;background:var(--sidebar);display:flex;flex-direction:column;overflow:hidden;}
-.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid rgba(255,255,255,0.06);}
-.sidebar-brand{font-family:'Instrument Serif',serif;font-size:19px;color:#fff;letter-spacing:-0.3px;line-height:1.2;}
+.sidebar{width:268px;flex-shrink:0;background:var(--sidebar);display:flex;flex-direction:column;overflow:hidden;transition:transform 0.3s ease;}
+.sidebar-header{padding:20px 20px 14px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.sidebar-brand{font-family:'Instrument Serif',serif;font-size:18px;color:#fff;letter-spacing:-0.3px;line-height:1.2;}
 .sidebar-brand span{color:var(--accent);font-style:italic;}
-.sidebar-sub{font-size:11px;color:var(--sidebar-muted);margin-top:4px;font-weight:300;}
-
-.sidebar-progress{padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.06);}
-.prog-label{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--sidebar-muted);margin-bottom:6px;}
+.sidebar-sub{font-size:11px;color:var(--sidebar-muted);margin-top:3px;font-weight:300;}
+.sidebar-progress{padding:12px 20px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.prog-label{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--sidebar-muted);margin-bottom:5px;}
 .prog-track{background:rgba(255,255,255,0.08);border-radius:999px;height:3px;}
 .prog-fill{height:3px;border-radius:999px;background:var(--accent);transition:width 0.4s ease;}
-.prog-count{font-size:10px;color:var(--sidebar-muted);margin-top:5px;}
-
-.sidebar-nav{flex:1;overflow-y:auto;padding:8px 0 20px;}
+.prog-count{font-size:10px;color:var(--sidebar-muted);margin-top:4px;}
+.sidebar-nav{flex:1;overflow-y:auto;padding:6px 0 20px;}
 .sidebar-nav::-webkit-scrollbar{width:0;}
-
 .phase-group{margin-bottom:2px;}
 .phase-toggle{display:flex;align-items:center;gap:8px;width:100%;padding:8px 20px;background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;text-align:left;transition:background 0.15s;}
 .phase-toggle:hover{background:rgba(255,255,255,0.04);}
@@ -49,7 +39,6 @@ code{font-family:monospace;font-size:12px;background:var(--bg);padding:1px 5px;b
 .phase-name{font-size:12px;font-weight:500;color:var(--sidebar-text);flex:1;line-height:1.3;}
 .phase-chevron{font-size:10px;color:var(--sidebar-muted);transition:transform 0.2s;flex-shrink:0;}
 .phase-chevron.open{transform:rotate(90deg);}
-
 .lesson-list{display:none;padding:2px 0 4px;}
 .lesson-list.open{display:block;}
 .lesson-item{display:flex;align-items:center;gap:8px;padding:7px 20px 7px 48px;cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:'DM Sans',sans-serif;transition:background 0.15s;}
@@ -62,102 +51,125 @@ code{font-family:monospace;font-size:12px;background:var(--bg);padding:1px 5px;b
 
 /* MAIN */
 .main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
-.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 36px;height:56px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
-.topbar-breadcrumb{font-size:12px;color:var(--text-muted);}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:0 28px;height:52px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:12px;}
+.topbar-left{display:flex;align-items:center;gap:10px;min-width:0;}
+.menu-btn{background:none;border:none;cursor:pointer;padding:4px;color:var(--text-muted);display:none;flex-shrink:0;}
+.topbar-breadcrumb{font-size:12px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .topbar-breadcrumb strong{color:var(--text);font-weight:500;}
-.topbar-actions{display:flex;gap:8px;}
-.btn{font-size:12px;padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text-muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;}
+.topbar-actions{display:flex;gap:8px;flex-shrink:0;}
+.btn{font-size:12px;padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text-muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.15s;white-space:nowrap;}
 .btn:hover{background:var(--bg);color:var(--text);}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
 .btn.primary:hover{opacity:0.88;}
 .btn.success{background:#1D9E75;border-color:#1D9E75;color:#fff;}
-
-.content-area{flex:1;overflow-y:auto;padding:44px 60px 60px;}
+.content-area{flex:1;overflow-y:auto;padding:40px 56px 60px;}
 .content-area::-webkit-scrollbar{width:4px;}
 .content-area::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
 
 /* LESSON CONTENT */
-.lesson-header{margin-bottom:36px;}
-.lesson-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.lesson-header{margin-bottom:32px;}
+.lesson-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
 .lesson-eyebrow-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
-.lesson-title{font-family:'Instrument Serif',serif;font-size:38px;color:var(--text);line-height:1.12;letter-spacing:-0.5px;margin-bottom:12px;}
-.lesson-desc{font-size:15px;color:var(--text-muted);line-height:1.7;max-width:620px;}
-.lesson-tags{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap;}
+.lesson-title{font-family:'Instrument Serif',serif;font-size:34px;color:var(--text);line-height:1.12;letter-spacing:-0.5px;margin-bottom:10px;}
+.lesson-tags{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap;}
 .tag{font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);color:var(--text-muted);}
-
-.divider{height:1px;background:var(--border);margin:32px 0;}
-.section-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:14px;font-weight:500;}
+.divider{height:1px;background:var(--border);margin:28px 0;}
+.section-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:12px;font-weight:500;}
 .prose{font-size:15px;line-height:1.75;color:var(--text);max-width:660px;}
-.prose+.prose{margin-top:14px;}
-
-.analogy-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:20px 0;max-width:660px;}
-.analogy-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:8px;font-weight:500;}
+.prose+.prose{margin-top:12px;}
+.analogy-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin:18px 0;max-width:660px;}
+.analogy-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);margin-bottom:7px;font-weight:500;}
 .analogy-text{font-size:14px;line-height:1.65;color:var(--text);font-style:italic;}
-
-.concept-grid{display:grid;gap:12px;margin:20px 0;max-width:660px;}
-.concept-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;}
-.concept-term{font-size:12px;font-weight:500;font-family:monospace;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:8px;}
+.concept-grid{display:grid;gap:10px;margin:18px 0;max-width:660px;}
+.concept-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.concept-term{font-size:12px;font-weight:500;font-family:monospace;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:7px;}
 .concept-def{font-size:13px;color:var(--text-muted);line-height:1.55;}
-
-/* Steps flow */
-.steps-flow{display:flex;flex-direction:column;max-width:600px;margin:20px 0;}
-.step-row{display:flex;align-items:stretch;}
-.step-connector{display:flex;flex-direction:column;align-items:center;width:40px;flex-shrink:0;}
-.step-num{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;flex-shrink:0;}
-.step-vline{width:1.5px;flex:1;min-height:12px;background:var(--border);}
-.step-vline.last{opacity:0;}
-.step-content{flex:1;padding:0 0 24px 16px;}
-.step-content-inner{padding-top:5px;}
-.step-role-badge{font-size:10px;padding:2px 8px;border-radius:999px;border:1px solid;display:inline-block;margin-bottom:6px;font-weight:500;}
-.step-title-text{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px;}
-.step-body-text{font-size:13px;color:var(--text-muted);line-height:1.6;}
-.step-aside{font-size:12px;font-style:italic;color:var(--text-muted);border-left:2px solid var(--border);padding-left:10px;margin-top:8px;}
-
-/* Code block */
-.code-block{background:var(--sidebar);border-radius:10px;padding:20px 24px;font-family:monospace;font-size:13px;color:#C8C4B8;max-width:560px;margin:16px 0;line-height:2.1;}
+.code-block{background:var(--sidebar);border-radius:10px;padding:18px 22px;font-family:monospace;font-size:13px;color:#C8C4B8;max-width:580px;margin:14px 0;line-height:2;}
 .code-comment{color:#6B6860;font-style:italic;}
 
+/* Steps */
+.steps-flow{display:flex;flex-direction:column;max-width:600px;margin:18px 0;}
+.step-row{display:flex;align-items:stretch;}
+.step-connector{display:flex;flex-direction:column;align-items:center;width:40px;flex-shrink:0;}
+.step-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;}
+.step-vline{width:1.5px;flex:1;min-height:10px;background:var(--border);}
+.step-vline.last{opacity:0;}
+.step-content{flex:1;padding:0 0 22px 14px;}
+.step-inner{padding-top:4px;}
+.step-role-badge{font-size:10px;padding:2px 8px;border-radius:999px;border:1px solid;display:inline-block;margin-bottom:5px;font-weight:500;}
+.step-title-text{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px;}
+.step-body-text{font-size:13px;color:var(--text-muted);line-height:1.6;}
+.step-aside{font-size:12px;font-style:italic;color:var(--text-muted);border-left:2px solid var(--border);padding-left:10px;margin-top:7px;}
+
 /* Quiz */
-.quiz-block{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;max-width:660px;margin:16px 0;}
-.quiz-q{font-size:14px;font-weight:500;color:var(--text);margin-bottom:14px;line-height:1.5;}
-.quiz-options{display:flex;flex-direction:column;gap:8px;}
+.quiz-block{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;max-width:660px;margin:14px 0;}
+.quiz-q{font-size:14px;font-weight:500;color:var(--text);margin-bottom:12px;line-height:1.5;}
+.quiz-options{display:flex;flex-direction:column;gap:7px;}
 .quiz-opt{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;border:1px solid var(--border);cursor:pointer;font-size:13px;color:var(--text);background:var(--bg);transition:all 0.15s;font-family:'DM Sans',sans-serif;text-align:left;width:100%;}
 .quiz-opt:hover:not(.disabled){border-color:var(--accent);background:var(--accent-light);}
 .quiz-opt.correct{border-color:#1D9E75;background:#E1F5EE;color:#085041;}
 .quiz-opt.wrong{border-color:#D85A30;background:#FAECE7;color:#4A1B0C;}
 .quiz-opt.disabled{pointer-events:none;}
 .quiz-letter{width:22px;height:22px;border-radius:4px;background:rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0;}
-.quiz-feedback{margin-top:12px;font-size:13px;line-height:1.55;padding:10px 14px;border-radius:8px;display:none;}
+.quiz-feedback{margin-top:10px;font-size:13px;line-height:1.55;padding:10px 14px;border-radius:8px;display:none;}
 .quiz-feedback.show{display:block;}
 .quiz-feedback.ok{background:#E1F5EE;color:#085041;}
 .quiz-feedback.ko{background:#FAECE7;color:#4A1B0C;}
+.mark-done-wrap{margin-top:32px;padding-top:22px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 
-/* Welcome */
-.welcome{max-width:560px;padding:10px 0;}
-.welcome-hero{font-family:'Instrument Serif',serif;font-size:52px;line-height:1.08;letter-spacing:-1.5px;color:var(--text);margin-bottom:20px;}
+/* Welcome & login */
+.welcome{max-width:540px;padding:8px 0;}
+.welcome-hero{font-family:'Instrument Serif',serif;font-size:46px;line-height:1.08;letter-spacing:-1.5px;color:var(--text);margin-bottom:18px;}
 .welcome-hero em{color:var(--accent);font-style:italic;}
-.welcome-body{font-size:15px;color:var(--text-muted);line-height:1.75;margin-bottom:28px;}
-.welcome-phases{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;}
-.welcome-phase{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;cursor:pointer;transition:border-color 0.15s;}
+.welcome-body{font-size:15px;color:var(--text-muted);line-height:1.75;margin-bottom:24px;}
+.welcome-phases{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:26px;}
+.welcome-phase{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px 15px;cursor:pointer;transition:border-color 0.15s;}
 .welcome-phase:hover{border-color:#aaa;}
-.wp-num{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:4px;}
+.wp-num{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:3px;}
 .wp-name{font-size:13px;font-weight:500;color:var(--text);line-height:1.3;}
-.wp-weeks{font-size:11px;color:var(--text-muted);margin-top:3px;}
+.wp-weeks{font-size:11px;color:var(--text-muted);margin-top:2px;}
 
-.mark-done-wrap{margin-top:36px;padding-top:24px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+/* Login / sync */
+.login-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px 22px;max-width:400px;margin-bottom:26px;}
+.login-label{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:10px;font-weight:500;}
+.login-row{display:flex;gap:8px;}
+.login-input{flex:1;font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);outline:none;}
+.login-input:focus{border-color:var(--accent);}
+.login-hint{font-size:11px;color:var(--text-muted);margin-top:7px;line-height:1.5;}
+.login-status{font-size:12px;margin-top:8px;padding:7px 12px;border-radius:6px;display:none;}
+.login-status.ok{background:#E1F5EE;color:#085041;display:block;}
+.login-status.info{background:var(--accent-light);color:#3C3489;display:block;}
 
 /* Placeholder */
-.placeholder-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 0;text-align:center;max-width:400px;margin:0 auto;}
-.placeholder-icon{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:24px;margin-bottom:20px;}
-.placeholder-title{font-family:'Instrument Serif',serif;font-size:24px;color:var(--text);margin-bottom:12px;line-height:1.3;}
-.placeholder-body{font-size:14px;color:var(--text-muted);line-height:1.65;margin-bottom:24px;}
+.placeholder-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 0;text-align:center;max-width:380px;margin:0 auto;}
+.placeholder-icon{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:22px;margin-bottom:18px;}
+
+/* Mobile overlay */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:40;}
+
+/* MOBILE */
+@media(max-width:700px){
+  .app{position:relative;}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:50;transform:translateX(-100%);}
+  .sidebar.mobile-open{transform:translateX(0);}
+  .sidebar-overlay.show{display:block;}
+  .menu-btn{display:flex;}
+  .content-area{padding:24px 20px 48px;}
+  .topbar{padding:0 16px;}
+  .lesson-title{font-size:26px;}
+  .welcome-hero{font-size:34px;}
+  .welcome-phases{grid-template-columns:1fr;}
+  .concept-grid{grid-template-columns:1fr !important;}
+  .login-row{flex-direction:column;}
+  .mark-done-wrap{flex-direction:column;align-items:flex-start;}
+  .code-block{font-size:12px;padding:14px 16px;}
+}
 </style>
 </head>
 <body>
+<div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
 <div class="app">
-
-<!-- SIDEBAR -->
-<div class="sidebar">
+<div class="sidebar" id="sidebar">
   <div class="sidebar-header">
     <div class="sidebar-brand">Build with <span>AI</span></div>
     <div class="sidebar-sub">Vero's 10-week program</div>
@@ -165,42 +177,48 @@ code{font-family:monospace;font-size:12px;background:var(--bg);padding:1px 5px;b
   <div class="sidebar-progress">
     <div class="prog-label">Overall progress</div>
     <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
-    <div class="prog-count" id="prog-count">0 of 24 lessons</div>
+    <div class="prog-count" id="prog-count">0 of 27 lessons</div>
   </div>
   <nav class="sidebar-nav" id="sidebar-nav"></nav>
 </div>
-
-<!-- MAIN -->
 <div class="main">
   <div class="topbar">
-    <div class="topbar-breadcrumb" id="topbar-bc">Welcome</div>
+    <div class="topbar-left">
+      <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect y="3" width="18" height="1.5" rx="1" fill="currentColor"/><rect y="8.25" width="18" height="1.5" rx="1" fill="currentColor"/><rect y="13.5" width="18" height="1.5" rx="1" fill="currentColor"/></svg>
+      </button>
+      <div class="topbar-breadcrumb" id="topbar-bc">Welcome</div>
+    </div>
     <div class="topbar-actions">
       <button class="btn primary" id="mark-btn" onclick="markDone()" style="display:none">Mark complete</button>
     </div>
   </div>
   <div class="content-area" id="content-area"></div>
 </div>
-
 </div>
+
 <script>
-const STORAGE_KEY = 'bwai_completed_v1';
+const STORAGE_PREFIX = 'bwai_v2_';
+
 const phases = [
-  { id:1, color:'#7F77DD', bg:'#EEEDFE', weeks:'Weeks 1–2', title:'How the web actually works',
+  { id:1, color:'#7F77DD', bg:'#EEEDFE', weeks:'Weeks 1–2', title:'How the web works',
     lessons:[
       {id:'1a', name:'The internet in plain English', tags:['concept','no code'], content:'internet'},
-      {id:'1b', name:'HTML: the skeleton of every page', tags:['concept','hands-on'], content:'html'},
+      {id:'1b', name:'HTML: the skeleton', tags:['concept','hands-on'], content:'html'},
       {id:'1c', name:'CSS: making things look good', tags:['concept','hands-on'], content:'css'},
-      {id:'1d', name:'JavaScript: the first big one', tags:['concept','no code'], content:'js'},
-      {id:'1e', name:'Mini-quiz + reflection', tags:['quiz'], content:'quiz1'},
+      {id:'1d', name:'JavaScript: the nervous system', tags:['concept','no code'], content:'js'},
+      {id:'1e', name:'The backend: beyond storage', tags:['concept','no code'], content:'backend'},
+      {id:'1f', name:'How frontend & backend talk', tags:['concept','hands-on'], content:'apifetch'},
+      {id:'1g', name:'Phase 1 quiz', tags:['quiz'], content:'quiz1'},
     ]
   },
   { id:2, color:'#1D9E75', bg:'#E1F5EE', weeks:'Weeks 3–4', title:'AI as your co-developer',
     lessons:[
-      {id:'2a', name:'Prompting for builders', tags:['AI','hands-on'], content:'soon'},
-      {id:'2b', name:'Your first AI-built webpage', tags:['AI','project'], content:'soon'},
-      {id:'2c', name:"Reading code you didn't write", tags:['AI','concept'], content:'soon'},
-      {id:'2d', name:'When AI gets it wrong', tags:['AI','hands-on'], content:'soon'},
-      {id:'2e', name:'Mini-quiz + reflection', tags:['quiz'], content:'soon'},
+      {id:'2a', name:'Prompting for builders', tags:['AI','hands-on'], content:'prompting'},
+      {id:'2b', name:'Your first AI-built webpage', tags:['AI','project'], content:'firstpage'},
+      {id:'2c', name:"Reading code you didn't write", tags:['AI','concept'], content:'readcode'},
+      {id:'2d', name:'When AI gets it wrong', tags:['AI','hands-on'], content:'aiwrong'},
+      {id:'2e', name:'Phase 2 quiz', tags:['quiz'], content:'quiz2'},
     ]
   },
   { id:3, color:'#D85A30', bg:'#FAECE7', weeks:'Weeks 5–6', title:'Tools your colleagues use',
@@ -209,7 +227,7 @@ const phases = [
       {id:'3b', name:'APIs: the universal glue', tags:['concept','hands-on'], content:'soon'},
       {id:'3c', name:'Building a simple automation', tags:['tools','project'], content:'soon'},
       {id:'3d', name:'AI + tools combined', tags:['AI','tools'], content:'soon'},
-      {id:'3e', name:'Mini-quiz + reflection', tags:['quiz'], content:'soon'},
+      {id:'3e', name:'Phase 3 quiz', tags:['quiz'], content:'soon'},
     ]
   },
   { id:4, color:'#D4537E', bg:'#FBEAF0', weeks:'Weeks 7–8', title:'Marketing superpowers with AI',
@@ -218,7 +236,7 @@ const phases = [
       {id:'4b', name:'Data you can actually read', tags:['concept','marketing'], content:'soon'},
       {id:'4c', name:'Briefing developers like a pro', tags:['concept','career'], content:'soon'},
       {id:'4d', name:'Building a landing page', tags:['project','hands-on'], content:'soon'},
-      {id:'4e', name:'Mini-quiz + reflection', tags:['quiz'], content:'soon'},
+      {id:'4e', name:'Phase 4 quiz', tags:['quiz'], content:'soon'},
     ]
   },
   { id:5, color:'#378ADD', bg:'#E6F1FB', weeks:'Weeks 9–10', title:'Final project: your team tool',
@@ -233,11 +251,26 @@ const phases = [
 ];
 
 const TOTAL = phases.reduce((a,p)=>a+p.lessons.length,0);
-let completed = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'));
+let currentUser = localStorage.getItem('bwai_user') || '';
+let completed = new Set(JSON.parse(localStorage.getItem(STORAGE_PREFIX+(currentUser||'_guest'))||'[]'));
 let activeLesson = null;
-let openPhases = new Set([1]);
+let openPhases = new Set([1,2]);
 
-function saveProgress(){ localStorage.setItem(STORAGE_KEY, JSON.stringify([...completed])); }
+function saveProgress(){
+  const key = STORAGE_PREFIX+(currentUser||'_guest');
+  localStorage.setItem(key, JSON.stringify([...completed]));
+}
+
+function loadUser(username){
+  if(!username.trim()) return;
+  currentUser = username.trim().toLowerCase().replace(/[^a-z0-9_]/g,'');
+  localStorage.setItem('bwai_user', currentUser);
+  const saved = localStorage.getItem(STORAGE_PREFIX+currentUser);
+  completed = new Set(JSON.parse(saved||'[]'));
+  updateProgress();
+  renderSidebar();
+  return currentUser;
+}
 
 function updateProgress(){
   const pct = Math.round(completed.size/TOTAL*100);
@@ -258,7 +291,7 @@ function renderSidebar(){
     g.innerHTML=`
       <button class="phase-toggle" onclick="togglePhase(${ph.id})">
         <div class="phase-dot" style="background:${ph.bg};color:${ph.color}">${ph.id}</div>
-        <span class="phase-name">Phase ${ph.id}: ${ph.title.split(':')[0] || ph.title}</span>
+        <span class="phase-name">Phase ${ph.id}: ${ph.title}</span>
         <span class="phase-chevron ${isOpen?'open':''}" id="chev-${ph.id}">▶</span>
       </button>
       <div class="lesson-list ${isOpen?'open':''}" id="ll-${ph.id}">
@@ -272,53 +305,50 @@ function renderSidebar(){
   });
 }
 
-function togglePhase(id){
-  openPhases.has(id)?openPhases.delete(id):openPhases.add(id);
-  renderSidebar();
-}
+function togglePhase(id){ openPhases.has(id)?openPhases.delete(id):openPhases.add(id); renderSidebar(); }
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('mobile-open'); document.getElementById('overlay').classList.toggle('show'); }
+function closeSidebar(){ document.getElementById('sidebar').classList.remove('mobile-open'); document.getElementById('overlay').classList.remove('show'); }
 
 function markDone(){
   if(!activeLesson) return;
   completed.has(activeLesson)?completed.delete(activeLesson):completed.add(activeLesson);
-  saveProgress();
-  updateProgress();
-  renderSidebar();
-  const btn = document.getElementById('mark-btn');
-  const done = completed.has(activeLesson);
-  btn.textContent = done ? 'Completed ✓' : 'Mark complete';
-  btn.className = done ? 'btn success' : 'btn primary';
+  saveProgress(); updateProgress(); renderSidebar();
+  const btn=document.getElementById('mark-btn');
+  const done=completed.has(activeLesson);
+  btn.textContent=done?'Completed ✓':'Mark complete';
+  btn.className=done?'btn success':'btn primary';
 }
 
 function openLesson(lid){
-  activeLesson = lid;
-  const l = getLesson(lid);
-  const ph = getPhase(lid);
-  document.getElementById('topbar-bc').innerHTML=`Phase ${ph.id} &rsaquo; <strong>${l.name}</strong>`;
-  const btn = document.getElementById('mark-btn');
+  activeLesson=lid;
+  const l=getLesson(lid), ph=getPhase(lid);
+  document.getElementById('topbar-bc').innerHTML=`Ph.${ph.id} &rsaquo; <strong>${l.name}</strong>`;
+  const btn=document.getElementById('mark-btn');
   btn.style.display='';
-  btn.textContent = completed.has(lid)?'Completed ✓':'Mark complete';
-  btn.className = completed.has(lid)?'btn success':'btn primary';
-  const ca = document.getElementById('content-area');
-  ca.innerHTML = getContent(l, ph);
-  ca.scrollTop = 0;
+  btn.textContent=completed.has(lid)?'Completed ✓':'Mark complete';
+  btn.className=completed.has(lid)?'btn success':'btn primary';
+  const ca=document.getElementById('content-area');
+  ca.innerHTML=getContent(l,ph);
+  ca.scrollTop=0;
   renderSidebar();
+  closeSidebar();
 }
 
-function lessonHead(l, ph){
+/* ── CONTENT HELPERS ── */
+function lessonHead(l,ph){
   return `<div class="lesson-header">
     <div class="lesson-eyebrow"><div class="lesson-eyebrow-dot" style="background:${ph.color}"></div>Phase ${ph.id} &middot; ${ph.weeks}</div>
     <h1 class="lesson-title">${l.name}</h1>
     <div class="lesson-tags">${l.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
   </div><div class="divider"></div>`;
 }
-
-function stepHTML(n,color,bg,role,title,body,aside,last){
+function stepH(n,color,bg,role,title,body,aside,last){
   return `<div class="step-row">
     <div class="step-connector">
       <div class="step-num" style="background:${bg};color:${color}">${n}</div>
       <div class="step-vline ${last?'last':''}"></div>
     </div>
-    <div class="step-content"><div class="step-content-inner">
+    <div class="step-content"><div class="step-inner">
       <div class="step-role-badge" style="background:${bg};border-color:${color}50;color:${color}">${role}</div>
       <div class="step-title-text">${title}</div>
       <div class="step-body-text">${body}</div>
@@ -326,244 +356,519 @@ function stepHTML(n,color,bg,role,title,body,aside,last){
     </div></div>
   </div>`;
 }
-
-function getContent(l, ph){
-  switch(l.content){
-    case 'internet': return contentInternet(l,ph);
-    case 'html': return contentHTML(l,ph);
-    case 'css': return contentCSS(l,ph);
-    case 'js': return contentJS(l,ph);
-    case 'quiz1': return contentQuiz1(l,ph);
-    default: return contentSoon(l,ph);
-  }
+function nav2(prev,next,prevLabel,nextLabel){
+  return `<div class="mark-done-wrap">
+    <button class="btn primary" onclick="markDone()">Mark complete</button>
+    ${next?`<button class="btn" onclick="openLesson('${next}')">${nextLabel||'Next lesson'} →</button>`:''}
+  </div>`;
 }
-
-function contentInternet(l,ph){ return lessonHead(l,ph)+`
-<div class="prose">Think about the last time you opened Instagram or Googled something. In under a second, a page appeared. But what <em>actually happened?</em></div>
-<div class="prose" style="margin-top:12px">Here's the full story — told through a restaurant analogy that makes it stick.</div>
-<div class="divider"></div>
-<div class="section-label">The 5-step journey</div>
-<div class="steps-flow">
-  ${stepHTML(1,'#7F77DD','#EEEDFE','You (the browser)','You type a web address',
-    'You open Chrome, type <code>instagram.com</code> and hit Enter. Your browser has no idea where Instagram lives — it only has the name.',
-    'Like telling a waiter "I want pizza." The kitchen doesn\'t know yet.',false)}
-  ${stepHTML(2,'#1D9E75','#E1F5EE','DNS — the phonebook','The internet looks up the address',
-    'DNS (Domain Name System) translates "instagram.com" into a numerical IP address like <code>157.240.241.174</code>. Every website has one. Computers need numbers; humans prefer names.',
-    'Like the host checking the reservation: "Instagram? Table 174."',false)}
-  ${stepHTML(3,'#D85A30','#FAECE7','HTTP request','Your browser sends a request',
-    'Your browser sends a message to Instagram\'s computers: "Can I have the homepage please?" This message is called an HTTP request. It travels through cables — sometimes literally under the ocean.',
-    'The waiter walks to the kitchen and says "table 174 wants the Margherita."',false)}
-  ${stepHTML(4,'#D4537E','#FBEAF0','Server','A server receives it and responds',
-    'Instagram has thousands of computers called servers running 24/7. One receives your request, grabs your feed data, and sends back HTML, CSS, images, and JavaScript that describe your homepage.',
-    'The kitchen cooks the pizza. The "pizza" here is a bundle of code.',false)}
-  ${stepHTML(5,'#378ADD','#E6F1FB','Browser — renders','Your browser paints the page',
-    'Your browser reads the code and draws everything on screen — photos, buttons, text, videos. This is called rendering. The whole journey — steps 1 to 5 — happens in under a second.',
-    'You eat the pizza. You never needed to know how the oven worked.',true)}
-</div>
-<div class="divider"></div>
-<div class="section-label">Three words to lock in</div>
-<div class="concept-grid" style="grid-template-columns:repeat(3,1fr)">
-  <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">DNS</div><div class="concept-def">The phonebook. Turns website names into numerical addresses computers understand.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">Server</div><div class="concept-def">A computer waiting 24/7 to receive requests and send back content.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">HTTP</div><div class="concept-def">The language browsers and servers use to talk to each other.</div></div>
-</div>
-<div class="analogy-card">
-  <div class="analogy-label">Why this matters for marketing</div>
-  <div class="analogy-text">When your company's website is "down," it's usually a server problem (step 4). When a page loads slowly, it's often steps 3–4. When someone says "the site isn't resolving," they mean step 2 — DNS. You now know enough to understand what's broken and ask the right questions.</div>
-</div>
-<div class="mark-done-wrap">
-  <button class="btn primary" onclick="markDone()">Mark lesson complete</button>
-  <button class="btn" onclick="openLesson('1b')">Next lesson →</button>
-</div>`;}
-
-function contentHTML(l,ph){ return lessonHead(l,ph)+`
-<div class="prose">Every webpage you've ever seen is built with HTML at its core. HTML is not a programming language — it's a <em>markup language</em>. It describes the structure and content of a page, like a skeleton.</div>
-<div class="prose" style="margin-top:12px">Think of a webpage like a human body. HTML is the skeleton — it gives everything its shape. CSS (next lesson) is the skin and style. JavaScript is the muscles that make it move.</div>
-<div class="divider"></div>
-<div class="section-label">What an HTML tag looks like</div>
-<div class="code-block">
-  <span style="color:#7F77DD">&lt;h1</span> <span style="color:#1D9E75">class=</span><span style="color:#EF9F27">"headline"</span><span style="color:#7F77DD">&gt;</span>Hello world<span style="color:#7F77DD">&lt;/h1&gt;</span><br>
-  <span class="code-comment">  opening tag    attribute        content    closing tag</span>
-</div>
-<div class="prose">Tags are labels that tell the browser what something <em>is</em>. The browser reads them and draws the page accordingly. Most tags come in pairs: an opening tag and a closing tag (with a slash).</div>
-<div class="divider"></div>
-<div class="section-label">The tags you'll see everywhere</div>
-<div class="concept-grid" style="grid-template-columns:1fr 1fr">
-  <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">&lt;h1&gt; – &lt;h6&gt;</div><div class="concept-def">Headings. h1 is the biggest and most important. Every page should have exactly one h1 — Google uses it for SEO.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">&lt;p&gt;</div><div class="concept-def">Paragraph. All your body text lives in these. Short for "paragraph."</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">&lt;a&gt;</div><div class="concept-def">Anchor — a hyperlink. The href attribute tells it where to go: <code>&lt;a href="..."&gt;</code></div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#FBEAF0;color:#4B1528">&lt;img&gt;</div><div class="concept-def">Image. The src attribute points to the image file: <code>&lt;img src="photo.jpg"&gt;</code></div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#FAEEDA;color:#633806">&lt;div&gt;</div><div class="concept-def">A generic container — an invisible box used to group and organize other elements.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#E6F1FB;color:#042C53">&lt;button&gt;</div><div class="concept-def">A clickable button. Add JavaScript later to make it actually do something.</div></div>
-</div>
-<div class="analogy-card">
-  <div class="analogy-label">Marketing connection</div>
-  <div class="analogy-text">That landing page your colleague built? It's all HTML under the hood. When your developer says "put the headline in an h1 not an h2," they're talking about this — and it matters for SEO. When they ask for "the copy," they mean the text that goes inside these tags. Now you speak the same language.</div>
-</div>
-<div class="mark-done-wrap">
-  <button class="btn primary" onclick="markDone()">Mark lesson complete</button>
-  <button class="btn" onclick="openLesson('1c')">Next lesson →</button>
-</div>`;}
-
-function contentCSS(l,ph){ return lessonHead(l,ph)+`
-<div class="prose">HTML gives a page its structure. But left alone, HTML looks like a plain text document from 1994 — black text, blue links, no layout. That's where CSS comes in.</div>
-<div class="prose" style="margin-top:12px">CSS stands for <strong>Cascading Style Sheets</strong>. It's the language that controls how everything <em>looks</em> — colors, fonts, spacing, layout, animations. If HTML is the skeleton, CSS is everything you can see.</div>
-<div class="divider"></div>
-<div class="section-label">How CSS works</div>
-<div class="code-block">
-  <span style="color:#7F77DD">h1</span> {<br>
-  &nbsp;&nbsp;<span style="color:#1D9E75">color</span>: <span style="color:#EF9F27">#7F77DD</span>;<br>
-  &nbsp;&nbsp;<span style="color:#1D9E75">font-size</span>: <span style="color:#EF9F27">36px</span>;<br>
-  &nbsp;&nbsp;<span style="color:#1D9E75">font-weight</span>: <span style="color:#EF9F27">bold</span>;<br>
-  }<br>
-  <span class="code-comment">selector  property   value</span>
-</div>
-<div class="prose">You pick a <em>selector</em> (which HTML element to style), then list <em>properties</em> and <em>values</em>. The above tells the browser: "Find every h1 on the page, make it purple, 36px tall, and bold."</div>
-<div class="divider"></div>
-<div class="section-label">CSS properties you'll hear about</div>
-<div class="concept-grid" style="grid-template-columns:1fr 1fr">
-  <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">color</div><div class="concept-def">Text color. Uses color names ("red") or hex codes like #FF5733.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">font-size</div><div class="concept-def">How big the text is, in pixels (px) or other units.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">background</div><div class="concept-def">The background color or image of an element.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#FBEAF0;color:#4B1528">padding</div><div class="concept-def">Space <em>inside</em> an element, between its content and its border.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#FAEEDA;color:#633806">margin</div><div class="concept-def">Space <em>outside</em> an element, pushing other elements away.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#E6F1FB;color:#042C53">display</div><div class="concept-def">Controls layout. "flex" and "grid" are the modern ways to arrange things side by side.</div></div>
-</div>
-<div class="analogy-card">
-  <div class="analogy-label">The "cascading" part — why CSS has that name</div>
-  <div class="analogy-text">CSS rules cascade — they flow down from general to specific, and more specific rules win. So if you say all text is gray, but then say headings are black, headings will be black. This is why developers sometimes complain about styles "overriding" each other — it's CSS cascading at work.</div>
-</div>
-<div class="analogy-card">
-  <div class="analogy-label">Marketing connection</div>
-  <div class="analogy-text">Brand guidelines are basically CSS in English. "Use #1A1916 for headlines, 16px body text, 24px padding on cards" — that's CSS. When your developer asks for the brand hex codes, they're going straight into a CSS file. When a designer hands over a Figma file, a developer translates it into CSS.</div>
-</div>
-<div class="mark-done-wrap">
-  <button class="btn primary" onclick="markDone()">Mark lesson complete</button>
-  <button class="btn" onclick="openLesson('1d')">Next lesson →</button>
-</div>`;}
-
-function contentJS(l,ph){ return lessonHead(l,ph)+`
-<div class="prose">You've made it to the big one. JavaScript (JS) is the reason websites feel alive — it's what makes things move, respond, update, and react when you interact with them.</div>
-<div class="prose" style="margin-top:12px">If HTML is the skeleton and CSS is the appearance, JavaScript is the <em>behaviour</em>. It's the only one of the three that can actually <em>do things</em> — calculate, fetch data, respond to clicks, update the page without reloading it.</div>
-<div class="divider"></div>
-<div class="section-label">What JavaScript actually does</div>
-<div class="concept-grid" style="grid-template-columns:1fr 1fr">
-  <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">Responds to clicks</div><div class="concept-def">When you click a button, JS decides what happens next — open a menu, submit a form, play a video.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">Fetches data</div><div class="concept-def">JS can ask a server for fresh data without reloading the page. That's how Instagram loads new posts as you scroll.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">Updates the page</div><div class="concept-def">JS can add, remove, or change anything on the page in real time — no refresh needed.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#FBEAF0;color:#4B1528">Validates forms</div><div class="concept-def">Before you submit a contact form, JS checks if the email looks real and the fields are filled in.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#FAEEDA;color:#633806">Runs animations</div><div class="concept-def">Sliders, carousels, popups, transitions — JS orchestrates all of it.</div></div>
-  <div class="concept-card"><div class="concept-term" style="background:#E6F1FB;color:#042C53">Powers apps</div><div class="concept-def">Gmail, Notion, Figma, Google Maps — these are JavaScript applications running inside your browser.</div></div>
-</div>
-<div class="divider"></div>
-<div class="section-label">A tiny peek at what it looks like</div>
-<div class="code-block">
-  <span style="color:#6B6860">// When the button is clicked, show an alert</span><br>
-  <span style="color:#7F77DD">button</span>.<span style="color:#1D9E75">addEventListener</span>(<span style="color:#EF9F27">'click'</span>, function() {<br>
-  &nbsp;&nbsp;<span style="color:#1D9E75">alert</span>(<span style="color:#EF9F27">'Hello, Vero!'</span>);<br>
-  });<br>
-  <span class="code-comment">event    what to listen for   what to do</span>
-</div>
-<div class="prose">You don't need to write this yet — just notice that it reads almost like English. "Button, listen for a click, then run this."</div>
-<div class="analogy-card">
-  <div class="analogy-label">Why "JavaScript" not "Java"?</div>
-  <div class="analogy-text">Great question — they're completely different languages that happen to share a name, for historical marketing reasons in the 1990s. Java is used to build apps and back-end systems. JavaScript runs in browsers and on servers. When your colleague mentions JS or JavaScript, they never mean Java. Don't let the name confuse you.</div>
-</div>
-<div class="analogy-card">
-  <div class="analogy-label">Marketing connection</div>
-  <div class="analogy-text">Every analytics tag you've ever asked IT to "add to the site" — Google Tag Manager, Meta Pixel, HubSpot tracking — that's all JavaScript. Every A/B test, every chatbot, every cookie banner: JavaScript. You've been relying on it for years. Now you know what it actually is.</div>
-</div>
-<div class="mark-done-wrap">
-  <button class="btn primary" onclick="markDone()">Mark lesson complete</button>
-  <button class="btn" onclick="openLesson('1e')">Take the Phase 1 quiz →</button>
-</div>`;}
-
-function contentQuiz1(l,ph){ return lessonHead(l,ph)+`
-<div class="prose" style="margin-bottom:24px">Four quick questions to check what stuck from Phase 1. No pressure — this is for you, not a grade.</div>
-
-<div class="quiz-block">
-  <div class="quiz-q">1. What does DNS do?</div>
-  <div class="quiz-options">
-    <button class="quiz-opt" data-correct="false" onclick="answer(this,1)"><span class="quiz-letter">A</span>It speeds up your internet connection</button>
-    <button class="quiz-opt" data-correct="true" onclick="answer(this,1)"><span class="quiz-letter">B</span>It translates website names into IP addresses</button>
-    <button class="quiz-opt" data-correct="false" onclick="answer(this,1)"><span class="quiz-letter">C</span>It stores your website's HTML files</button>
-  </div>
-  <div class="quiz-feedback ok" id="fb1ok">Exactly. DNS = Domain Name System. The phonebook of the internet — names in, IP addresses out.</div>
-  <div class="quiz-feedback ko" id="fb1ko">Not quite. DNS translates human-readable names like "instagram.com" into numerical IP addresses that computers actually use to find each other.</div>
-</div>
-
-<div class="quiz-block" style="margin-top:14px">
-  <div class="quiz-q">2. Your company website is loading very slowly for everyone. Where is the problem most likely?</div>
-  <div class="quiz-options">
-    <button class="quiz-opt" data-correct="false" onclick="answer(this,2)"><span class="quiz-letter">A</span>The DNS entry is pointing to the wrong place</button>
-    <button class="quiz-opt" data-correct="false" onclick="answer(this,2)"><span class="quiz-letter">B</span>Everyone's browser needs updating</button>
-    <button class="quiz-opt" data-correct="true" onclick="answer(this,2)"><span class="quiz-letter">C</span>The server is under load or under-resourced</button>
-  </div>
-  <div class="quiz-feedback ok" id="fb2ok">Correct. Slow loading = server struggling to respond fast enough. DNS issues usually cause complete failure, not slowness.</div>
-  <div class="quiz-feedback ko" id="fb2ko">Slow loading almost always points to the server (step 4). It's receiving more requests than it can handle quickly. DNS issues cause total failure, not gradual slowness.</div>
-</div>
-
-<div class="quiz-block" style="margin-top:14px">
-  <div class="quiz-q">3. What's the difference between CSS and JavaScript?</div>
-  <div class="quiz-options">
-    <button class="quiz-opt" data-correct="false" onclick="answer(this,3)"><span class="quiz-letter">A</span>CSS is newer and replaces JavaScript for modern sites</button>
-    <button class="quiz-opt" data-correct="true" onclick="answer(this,3)"><span class="quiz-letter">B</span>CSS controls appearance; JavaScript controls behaviour and interactivity</button>
-    <button class="quiz-opt" data-correct="false" onclick="answer(this,3)"><span class="quiz-letter">C</span>They're basically the same — just different names for styling</button>
-  </div>
-  <div class="quiz-feedback ok" id="fb3ok">Perfect. CSS = how it looks. JS = what it does. Both live alongside HTML, each with a clear job.</div>
-  <div class="quiz-feedback ko" id="fb3ko">CSS controls appearance (colors, fonts, layout). JavaScript controls behaviour — clicks, data loading, animations, real-time updates. They work together but do very different things.</div>
-</div>
-
-<div class="quiz-block" style="margin-top:14px">
-  <div class="quiz-q">4. A developer tells you "the tracking pixel isn't firing." Based on what you learned, what kind of code is a tracking pixel?</div>
-  <div class="quiz-options">
-    <button class="quiz-opt" data-correct="false" onclick="answer(this,4)"><span class="quiz-letter">A</span>HTML — it's a structural element on the page</button>
-    <button class="quiz-opt" data-correct="false" onclick="answer(this,4)"><span class="quiz-letter">B</span>CSS — it's a visual element that needs styling</button>
-    <button class="quiz-opt" data-correct="true" onclick="answer(this,4)"><span class="quiz-letter">C</span>JavaScript — it runs in the background and sends data to a server</button>
-  </div>
-  <div class="quiz-feedback ok" id="fb4ok">Exactly right. Tracking pixels (Meta Pixel, GA4, etc.) are JavaScript snippets that fire in the background and send event data to analytics servers. Now you know what your developer means.</div>
-  <div class="quiz-feedback ko" id="fb4ko">Tracking pixels are JavaScript — they run silently in the background when the page loads and send data back to analytics servers. CSS and HTML can't do that kind of behind-the-scenes communication.</div>
-</div>
-
-<div class="mark-done-wrap">
-  <button class="btn primary" onclick="markDone()">Complete Phase 1 ✓</button>
-  <button class="btn" onclick="openLesson('2a')">Start Phase 2 →</button>
-</div>`;}
-
-function contentSoon(l,ph){ return lessonHead(l,ph)+`
-<div class="placeholder-wrap">
-  <div class="placeholder-icon" style="background:${ph.bg};color:${ph.color}">${ph.id}</div>
-  <div class="placeholder-title">Coming as you progress</div>
-  <div class="placeholder-body">Complete the earlier lessons to build the foundation you'll need here. Each phase unlocks the next. The content for this lesson will be added as you work through the program.</div>
-  <button class="btn primary" onclick="openLesson('1a')">Start from the beginning</button>
-</div>`;}
-
-function answer(btn, qnum){
-  const correct = btn.dataset.correct === 'true';
+function answer(btn,qnum){
+  const correct=btn.dataset.correct==='true';
   btn.closest('.quiz-block').querySelectorAll('.quiz-opt').forEach(b=>b.classList.add('disabled'));
   btn.classList.add(correct?'correct':'wrong');
   document.getElementById('fb'+qnum+(correct?'ok':'ko')).classList.add('show');
 }
 
-// Welcome screen
+function getContent(l,ph){
+  const map={internet:cInternet,html:cHTML,css:cCSS,js:cJS,backend:cBackend,apifetch:cApiFetch,quiz1:cQuiz1,prompting:cPrompting,firstpage:cFirstPage,readcode:cReadCode,aiwrong:cAIWrong,quiz2:cQuiz2,soon:cSoon};
+  return (map[l.content]||cSoon)(l,ph);
+}
+
+/* ══ PHASE 1 LESSONS ══ */
+function cInternet(l,ph){ return lessonHead(l,ph)+`
+<div class="prose">Think about the last time you opened Instagram or Googled something. In under a second, a page appeared. But what <em>actually happened?</em></div>
+<div class="prose" style="margin-top:10px">Here's the full story — told through a restaurant analogy.</div>
+<div class="divider"></div>
+<div class="section-label">The 5-step journey</div>
+<div class="steps-flow">
+${stepH(1,'#7F77DD','#EEEDFE','You (the browser)','You type a web address','You open Chrome, type <code>instagram.com</code> and hit Enter. Your browser only has the name — it has no idea where Instagram lives.','Like telling a waiter "I want pizza." The kitchen doesn\'t know yet.',false)}
+${stepH(2,'#1D9E75','#E1F5EE','DNS — the phonebook','The internet looks up the address','DNS (Domain Name System) translates "instagram.com" into a numerical IP address like <code>157.240.241.174</code>. Every website has one. Computers need numbers; humans prefer names.','Like the host checking the reservation: "Instagram? Table 174."',false)}
+${stepH(3,'#D85A30','#FAECE7','HTTP request','Your browser sends a request','Your browser sends a message: "Can I have the homepage please?" This is called an HTTP request. It travels through cables — sometimes literally under the ocean.','The waiter walks to the kitchen: "table 174 wants the Margherita."',false)}
+${stepH(4,'#D4537E','#FBEAF0','Server','A server receives it and responds','Instagram has thousands of computers called servers running 24/7. One receives your request, processes it, grabs your data, and sends back HTML, CSS, images, and JavaScript.','The kitchen cooks the pizza. The "pizza" here is a bundle of code.',false)}
+${stepH(5,'#378ADD','#E6F1FB','Browser — renders','Your browser paints the page','Your browser reads the code and draws everything on screen. This is called rendering. The whole journey — steps 1 to 5 — happens in under a second.','You eat the pizza. You never needed to know how the oven worked.',true)}
+</div>
+<div class="divider"></div>
+<div class="section-label">Three words to lock in</div>
+<div class="concept-grid" style="grid-template-columns:repeat(3,1fr)">
+  <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">DNS</div><div class="concept-def">The phonebook. Turns website names into IP addresses computers understand.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">Server</div><div class="concept-def">A computer waiting 24/7 to receive requests and send back content.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">HTTP</div><div class="concept-def">The language browsers and servers use to talk to each other.</div></div>
+</div>
+<div class="analogy-card"><div class="analogy-label">Why this matters for marketing</div>
+<div class="analogy-text">When your company's website is "down," it's usually a server problem (step 4). When a page loads slowly, it's steps 3–4. When someone says "the site isn't resolving," they mean step 2. You now know enough to ask the right questions.</div></div>
+${nav2('','1b','','Next: HTML')}`;
+}
+
+function cHTML(l,ph){ return lessonHead(l,ph)+`
+<div class="prose">Every webpage is built with HTML at its core. HTML is not a programming language — it's a <em>markup language</em>. It describes structure, like a skeleton.</div>
+<div class="prose" style="margin-top:10px">Think of a webpage like a body: HTML is the skeleton, CSS is the skin and style, JavaScript is the nervous system.</div>
+<div class="divider"></div>
+<div class="section-label">What an HTML tag looks like</div>
+<div class="code-block">
+<span style="color:#7F77DD">&lt;h1</span> <span style="color:#1D9E75">class=</span><span style="color:#EF9F27">"headline"</span><span style="color:#7F77DD">&gt;</span>Hello world<span style="color:#7F77DD">&lt;/h1&gt;</span><br>
+<span class="code-comment">  opening tag   attribute         content   closing tag</span>
+</div>
+<div class="prose">Tags are labels that tell the browser what something <em>is</em>. Most come in pairs: an opening tag and a closing tag with a slash.</div>
+<div class="divider"></div>
+<div class="section-label">Tags you'll see everywhere</div>
+<div class="concept-grid" style="grid-template-columns:1fr 1fr">
+  <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">&lt;h1&gt;–&lt;h6&gt;</div><div class="concept-def">Headings. h1 is biggest and most important. One h1 per page — Google uses it for SEO.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">&lt;p&gt;</div><div class="concept-def">Paragraph. All body text lives in these.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">&lt;a&gt;</div><div class="concept-def">Anchor — a hyperlink. The href attribute says where to go.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FBEAF0;color:#4B1528">&lt;img&gt;</div><div class="concept-def">Image. The src attribute points to the image file.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAEEDA;color:#633806">&lt;div&gt;</div><div class="concept-def">A generic container — an invisible box to group elements.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#E6F1FB;color:#042C53">&lt;button&gt;</div><div class="concept-def">A clickable button. JavaScript makes it do something.</div></div>
+</div>
+<div class="analogy-card"><div class="analogy-label">Marketing connection</div>
+<div class="analogy-text">When your developer says "put the headline in an h1 not an h2" — this is what they mean. When they ask for "the copy," they mean the text inside these tags. When SEO matters, h1 placement matters. Now you speak the same language.</div></div>
+${nav2('1a','1c','','Next: CSS')}`;
+}
+
+function cCSS(l,ph){ return lessonHead(l,ph)+`
+<div class="prose">HTML gives a page its structure. But left alone, HTML looks like a plain text document from 1994. CSS is what makes things look good.</div>
+<div class="prose" style="margin-top:10px">CSS stands for <strong>Cascading Style Sheets</strong>. It controls colors, fonts, spacing, layout, and animations. If HTML is the skeleton, CSS is everything you can see.</div>
+<div class="divider"></div>
+<div class="section-label">How CSS works</div>
+<div class="code-block">
+<span style="color:#7F77DD">h1</span> {<br>
+&nbsp;&nbsp;<span style="color:#1D9E75">color</span>: <span style="color:#EF9F27">#7F77DD</span>;<br>
+&nbsp;&nbsp;<span style="color:#1D9E75">font-size</span>: <span style="color:#EF9F27">36px</span>;<br>
+&nbsp;&nbsp;<span style="color:#1D9E75">font-weight</span>: <span style="color:#EF9F27">bold</span>;<br>
+}<br>
+<span class="code-comment">selector  property   value</span>
+</div>
+<div class="prose">You pick a <em>selector</em> (which element to style), then list properties and values. The above says: "Find every h1, make it purple, 36px tall, and bold."</div>
+<div class="divider"></div>
+<div class="section-label">Properties you'll hear about</div>
+<div class="concept-grid" style="grid-template-columns:1fr 1fr">
+  <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">color</div><div class="concept-def">Text color — by name ("red") or hex code like #FF5733.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">font-size</div><div class="concept-def">How big the text is. Usually in pixels (px).</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">background</div><div class="concept-def">Background color or image of an element.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FBEAF0;color:#4B1528">padding</div><div class="concept-def">Space <em>inside</em> an element, between content and its border.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAEEDA;color:#633806">margin</div><div class="concept-def">Space <em>outside</em> an element, pushing others away.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#E6F1FB;color:#042C53">display: flex</div><div class="concept-def">The modern way to arrange things side by side. Hugely used in layouts.</div></div>
+</div>
+<div class="analogy-card"><div class="analogy-label">Marketing connection</div>
+<div class="analogy-text">Your brand guidelines are CSS written in English. "Use #1A1916 for headlines, 16px body, 24px padding on cards" — that's CSS. When a designer hands over a Figma file, a developer translates it directly into CSS. You've been specifying CSS your whole career without knowing the word.</div></div>
+${nav2('1b','1d','','Next: JavaScript')}`;
+}
+
+function cJS(l,ph){ return lessonHead(l,ph)+`
+<div class="prose">JavaScript is the reason websites feel alive. It's what makes things move, respond, and react when you interact with them.</div>
+<div class="prose" style="margin-top:10px">If HTML is the skeleton and CSS is the appearance, JavaScript is the <em>nervous system</em> — always listening in the background, processing signals, and triggering reactions. This is actually the analogy you came up with yourself after reading the original lesson, and it's more accurate than the one we started with.</div>
+<div class="divider"></div>
+<div class="section-label">What JavaScript actually does</div>
+<div class="concept-grid" style="grid-template-columns:1fr 1fr">
+  <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">Responds to events</div><div class="concept-def">Clicks, scrolls, keypresses, form submissions — JS decides what happens next.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">Fetches data</div><div class="concept-def">JS asks a server for fresh data without reloading the page. That's how Instagram loads new posts as you scroll.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">Updates the page</div><div class="concept-def">JS can add, remove, or change anything on the page in real time — no refresh needed.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FBEAF0;color:#4B1528">Validates inputs</div><div class="concept-def">Before submitting a form, JS checks if the email looks real and required fields are filled.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAEEDA;color:#633806">Powers animations</div><div class="concept-def">Sliders, carousels, popups, page transitions — JS orchestrates all of it.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#E6F1FB;color:#042C53">Connects front to back</div><div class="concept-def">JS carries signals between what you see (frontend) and the server doing the heavy work (backend). More on this in lesson 1f.</div></div>
+</div>
+<div class="divider"></div>
+<div class="section-label">A tiny peek at what it looks like</div>
+<div class="code-block">
+<span style="color:#6B6860">// When the button is clicked, show an alert</span><br>
+<span style="color:#7F77DD">button</span>.<span style="color:#1D9E75">addEventListener</span>(<span style="color:#EF9F27">'click'</span>, function() {<br>
+&nbsp;&nbsp;<span style="color:#1D9E75">alert</span>(<span style="color:#EF9F27">'Hello!'</span>);<br>
+});<br>
+<span class="code-comment">element  listen for this   then do this</span>
+</div>
+<div class="analogy-card"><div class="analogy-label">Marketing connection</div>
+<div class="analogy-text">Every analytics tag you've asked IT to "add to the site" — Google Tag Manager, Meta Pixel, HubSpot tracking — that's JavaScript. Every A/B test, every chatbot, every cookie banner. You've been relying on it for years. Now you know what it is.</div></div>
+<div class="analogy-card"><div class="analogy-label">Why "JavaScript" not "Java"?</div>
+<div class="analogy-text">They're completely different languages that share a name for historical marketing reasons from the 1990s. Java builds apps and back-end systems. JavaScript runs in browsers. When your colleague says "JS," they never mean Java. Don't let the name confuse you.</div></div>
+${nav2('1c','1e','','Next: The backend')}`;
+}
+
+function cBackend(l,ph){ return lessonHead(l,ph)+`
+<div class="prose">So far you've learned about the frontend — everything the user sees. But every serious web application has a second half that lives completely out of sight: the <em>backend</em>.</div>
+<div class="prose" style="margin-top:10px">When you first heard "server," you probably thought: storage. A place where files live. That's partly true — but it's a small part of what a backend actually does.</div>
+<div class="divider"></div>
+<div class="section-label">What a backend actually does</div>
+<div class="concept-grid" style="grid-template-columns:1fr 1fr">
+  <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">Stores data</div><div class="concept-def">Yes, this part is true. User accounts, posts, orders, messages — all stored in databases the backend controls.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">Processes logic</div><div class="concept-def">"Does this user have permission to see this?" "Is this payment valid?" "What are the top 10 posts for this person?" The backend makes these decisions.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">Handles authentication</div><div class="concept-def">When you log in, the backend checks your password, creates a session, and decides what you're allowed to access.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FBEAF0;color:#4B1528">Sends emails & notifications</div><div class="concept-def">That "Welcome to our platform" email? The backend sent it, triggered by your registration action.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAEEDA;color:#633806">Connects to other services</div><div class="concept-def">The backend talks to Stripe for payments, Twilio for SMS, OpenAI for AI features — all behind the scenes.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#E6F1FB;color:#042C53">Protects sensitive data</div><div class="concept-def">Passwords, credit cards, private info — none of this ever touches the frontend. The backend keeps it safe, server-side.</div></div>
+</div>
+<div class="divider"></div>
+<div class="section-label">The organs analogy</div>
+<div class="analogy-card"><div class="analogy-label">Completing the body metaphor</div>
+<div class="analogy-text">The backend is the organs — doing heavy, vital processing completely out of sight. The heart pumps blood without you thinking about it. The liver filters toxins you never see. The backend processes data, enforces rules, and communicates with the outside world — all invisibly, while the frontend (the face the user sees) stays clean and simple.</div></div>
+<div class="divider"></div>
+<div class="section-label">Frontend vs backend at a glance</div>
+<div class="concept-grid" style="grid-template-columns:1fr 1fr">
+  <div class="concept-card" style="border-color:#AFA9EC"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">Frontend</div><div class="concept-def">Lives in the browser. The user sees and touches it. Built with HTML, CSS, JavaScript. Fast, visual, interactive.</div></div>
+  <div class="concept-card" style="border-color:#5DCAA5"><div class="concept-term" style="background:#E1F5EE;color:#085041">Backend</div><div class="concept-def">Lives on a server. The user never sees it. Built with languages like Python, Node.js, Ruby. Handles logic, data, security.</div></div>
+</div>
+<div class="analogy-card"><div class="analogy-label">Marketing connection</div>
+<div class="analogy-text">When you fill out a lead form and instantly get a confirmation email, a CRM entry, and a Slack notification to your sales team — that's a backend workflow running. When your campaign dashboard shows real-time conversions, a backend is querying a database and sending that number to your screen. You've been the beneficiary of backend work your whole career.</div></div>
+${nav2('1d','1f','','Next: How they talk')}`;
+}
+
+function cApiFetch(l,ph){ return lessonHead(l,ph)+`
+<div class="prose">You now know the frontend (what users see) and the backend (where logic and data live). The question is: how do they talk to each other?</div>
+<div class="prose" style="margin-top:10px">The answer is JavaScript — specifically a technique called a <em>fetch request</em>, sent through something called an <em>API</em>. This is one of the most important concepts in modern web development, and you already understand the intuition behind it.</div>
+<div class="divider"></div>
+<div class="section-label">What an API is</div>
+<div class="analogy-card"><div class="analogy-label">The restaurant analogy, extended</div>
+<div class="analogy-text">An API (Application Programming Interface) is like the menu and the waiter combined. The kitchen (backend) can do many things — but it only accepts orders in a specific format, through the waiter. The menu tells you what you can ask for and how to ask for it. You can't walk into the kitchen directly — you go through the waiter. That's an API.</div></div>
+<div class="divider"></div>
+<div class="section-label">What a real API call looks like</div>
+<div class="prose">Here's what happens when you scroll Instagram and new posts appear — no page reload, just fresh content:</div>
+<div class="code-block">
+<span style="color:#6B6860">// JavaScript in your browser asks the backend for data</span><br>
+<span style="color:#1D9E75">fetch</span>(<span style="color:#EF9F27">'https://api.instagram.com/posts?page=2'</span>)<br>
+&nbsp;&nbsp;.<span style="color:#1D9E75">then</span>(data => {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#6B6860">// paint the new posts on screen</span><br>
+&nbsp;&nbsp;});<br>
+<span class="code-comment">go get this URL    when data arrives, do this</span>
+</div>
+<div class="prose">You don't need to write this yet — just notice it reads almost like English. "Go fetch this URL, and when the data comes back, do something with it."</div>
+<div class="divider"></div>
+<div class="section-label">The full picture</div>
+<div class="steps-flow">
+${stepH(1,'#7F77DD','#EEEDFE','User action','Something triggers the request','You scroll, click, or submit. JavaScript in the browser notices and decides it needs fresh data from the backend.','The diner asks for more bread.',false)}
+${stepH(2,'#1D9E75','#E1F5EE','JS fetch','Browser sends an API call','JavaScript sends a request to a specific backend URL (the API endpoint) asking for specific data.','The waiter carries the order to the kitchen.',false)}
+${stepH(3,'#D85A30','#FAECE7','Backend','Server processes and responds','The backend receives the request, runs its logic, queries the database, and sends back data — usually in a format called JSON.','The kitchen prepares the dish and sends it out.',false)}
+${stepH(4,'#378ADD','#E6F1FB','JS updates page','Browser updates what you see','JavaScript receives the data and updates the page — no reload, seamless.','The food arrives at your table. You didn\'t have to move.',true)}
+</div>
+<div class="divider"></div>
+<div class="section-label">Why this matters for your project</div>
+<div class="analogy-card"><div class="analogy-label">This is how AI gets into apps</div>
+<div class="analogy-text">When your colleague adds a "summarise this" button powered by AI, JavaScript is sending a fetch request to an AI API (like Claude's or OpenAI's), receiving the response, and displaying it on screen. The "AI" is just a backend someone else built — your app just calls it. In Phase 2, you'll do exactly this with Claude's API. This is the moment it all connects.</div></div>
+${nav2('1e','1g','','Take the Phase 1 quiz')}`;
+}
+
+function cQuiz1(l,ph){ return lessonHead(l,ph)+`
+<div class="prose" style="margin-bottom:22px">Seven questions across everything in Phase 1. This is your checkpoint before Phase 2.</div>
+
+<div class="quiz-block">
+<div class="quiz-q">1. What does DNS do?</div>
+<div class="quiz-options">
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,1)"><span class="quiz-letter">A</span>Speeds up your internet connection</button>
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,1)"><span class="quiz-letter">B</span>Translates website names into IP addresses</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,1)"><span class="quiz-letter">C</span>Stores your website's HTML files</button>
+</div>
+<div class="quiz-feedback ok" id="fb1ok">Exactly. DNS = Domain Name System. Names in, IP addresses out.</div>
+<div class="quiz-feedback ko" id="fb1ko">DNS translates human-readable names like "instagram.com" into numerical IP addresses computers use to find each other.</div>
+</div>
+
+<div class="quiz-block">
+<div class="quiz-q">2. Your company site is loading slowly for everyone. Where is the problem most likely?</div>
+<div class="quiz-options">
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,2)"><span class="quiz-letter">A</span>DNS is pointing to the wrong place</button>
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,2)"><span class="quiz-letter">B</span>The server is under load</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,2)"><span class="quiz-letter">C</span>Everyone's browser needs updating</button>
+</div>
+<div class="quiz-feedback ok" id="fb2ok">Correct. Slow = server struggling. DNS issues cause total failure, not gradual slowness.</div>
+<div class="quiz-feedback ko" id="fb2ko">Slow loading almost always points to the server (step 4). DNS issues cause total failure, not slowness.</div>
+</div>
+
+<div class="quiz-block">
+<div class="quiz-q">3. What's the difference between CSS and JavaScript?</div>
+<div class="quiz-options">
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,3)"><span class="quiz-letter">A</span>CSS is newer and replaces JS on modern sites</button>
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,3)"><span class="quiz-letter">B</span>CSS controls appearance; JS controls behaviour and interactivity</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,3)"><span class="quiz-letter">C</span>They're the same — just different names for styling</button>
+</div>
+<div class="quiz-feedback ok" id="fb3ok">Perfect. CSS = how it looks. JS = what it does.</div>
+<div class="quiz-feedback ko" id="fb3ko">CSS controls appearance. JavaScript controls behaviour — clicks, data, updates. Very different jobs.</div>
+</div>
+
+<div class="quiz-block">
+<div class="quiz-q">4. A developer says "the tracking pixel isn't firing." What kind of code is a tracking pixel?</div>
+<div class="quiz-options">
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,4)"><span class="quiz-letter">A</span>HTML — a structural element</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,4)"><span class="quiz-letter">B</span>CSS — a visual element</button>
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,4)"><span class="quiz-letter">C</span>JavaScript — runs in background and sends data to a server</button>
+</div>
+<div class="quiz-feedback ok" id="fb4ok">Exactly. Meta Pixel, GA4, GTM — all JavaScript running silently and sending event data to analytics servers.</div>
+<div class="quiz-feedback ko" id="fb4ko">Tracking pixels are JavaScript — they fire silently in the background and send data to external servers. CSS and HTML can't do that.</div>
+</div>
+
+<div class="quiz-block">
+<div class="quiz-q">5. Which of these is a backend responsibility — not a frontend one?</div>
+<div class="quiz-options">
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,5)"><span class="quiz-letter">A</span>Showing a popup when a user clicks a button</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,5)"><span class="quiz-letter">B</span>Changing the color of a button on hover</button>
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,5)"><span class="quiz-letter">C</span>Checking if a user's password is correct</button>
+</div>
+<div class="quiz-feedback ok" id="fb5ok">Right. Password checking must happen on the backend — you'd never trust the browser with that. Security-sensitive logic always lives server-side.</div>
+<div class="quiz-feedback ko" id="fb5ko">Password checking is a backend job. Sensitive logic must live server-side — you never expose that to the browser.</div>
+</div>
+
+<div class="quiz-block">
+<div class="quiz-q">6. What is an API?</div>
+<div class="quiz-options">
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,6)"><span class="quiz-letter">A</span>A type of programming language used for backends</button>
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,6)"><span class="quiz-letter">B</span>A defined way for the frontend to request data or actions from the backend</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,6)"><span class="quiz-letter">C</span>A tool for designing user interfaces</button>
+</div>
+<div class="quiz-feedback ok" id="fb6ok">Exactly. The menu + waiter between your app and the kitchen. It defines what you can ask for and how.</div>
+<div class="quiz-feedback ko" id="fb6ko">An API is the defined interface between frontend and backend — what you can ask for, and how to ask for it. Like a menu and waiter for the server's kitchen.</div>
+</div>
+
+<div class="quiz-block">
+<div class="quiz-q">7. When you use an AI-powered button in an app (like "summarise this"), what is most likely happening under the hood?</div>
+<div class="quiz-options">
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,7)"><span class="quiz-letter">A</span>The AI is installed inside the browser</button>
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,7)"><span class="quiz-letter">B</span>JavaScript sends your text to an AI API, receives the response, and displays it</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,7)"><span class="quiz-letter">C</span>The HTML reads the text and generates a summary</button>
+</div>
+<div class="quiz-feedback ok" id="fb7ok">Exactly right — and this is exactly what you'll build in Phase 2. JS fetches an AI API, gets a response, displays it. That's the whole trick.</div>
+<div class="quiz-feedback ko" id="fb7ko">JavaScript sends a fetch request to an AI API (like Claude's), receives the AI's response, and updates the page. You'll build this in Phase 2.</div>
+</div>
+
+<div class="mark-done-wrap">
+  <button class="btn primary" onclick="markDone()">Complete Phase 1 ✓</button>
+  <button class="btn" onclick="openLesson('2a')">Start Phase 2 →</button>
+</div>`;
+}
+
+/* ══ PHASE 2 LESSONS ══ */
+function cPrompting(l,ph){ return lessonHead(l,ph)+`
+<div class="prose">You already know how to use AI for chat — asking questions and getting answers. But prompting for building is a completely different skill. It's the difference between asking a contractor "what do you think of my house?" and saying "here's the blueprint, build this room."</div>
+<div class="divider"></div>
+<div class="section-label">The key mindset shift</div>
+<div class="analogy-card"><div class="analogy-label">From user to director</div>
+<div class="analogy-text">When you prompt AI to build something, you are the director and AI is the crew. A good director doesn't say "make something nice." They say: here's the scene, here's the mood, here are the constraints, here's what success looks like. The more specific your brief, the better the output.</div></div>
+<div class="divider"></div>
+<div class="section-label">The anatomy of a builder prompt</div>
+<div class="concept-grid" style="grid-template-columns:1fr 1fr">
+  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">Context</div><div class="concept-def">Who is this for? What problem does it solve? What does the user need to do? Give AI your brief before asking for anything.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">Specifics</div><div class="concept-def">What exactly do you want? Don't say "a form." Say "a form with name, email, and a dropdown for department, that shows a thank-you message on submit."</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">Constraints</div><div class="concept-def">What must it NOT do? "No external libraries." "Keep it under 50 lines." "Don't use a database." Constraints save you from surprises.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FBEAF0;color:#4B1528">Format</div><div class="concept-def">How do you want the output? "Give me a single HTML file." "Give me just the CSS, no HTML." "Show me the code and then explain each section."</div></div>
+</div>
+<div class="divider"></div>
+<div class="section-label">Weak prompt vs strong prompt</div>
+<div class="code-block" style="font-size:12px;line-height:1.8">
+<span style="color:#E24B4A">✗ Weak:</span> "Make me a landing page"<br><br>
+<span style="color:#1D9E75">✓ Strong:</span> "Build a single HTML file landing page<br>
+for an internal team tool called 'BriefBot'.<br>
+It should have: a hero section with headline<br>
+and subheadline, a 3-feature grid, and a<br>
+simple email signup form at the bottom.<br>
+Style: clean, minimal, white background,<br>
+purple accent color (#7F77DD). No frameworks."
+</div>
+<div class="divider"></div>
+<div class="section-label">Iteration is the real skill</div>
+<div class="prose">The first output is never the final product. Great prompting is a conversation: you get a result, you react specifically ("the button color is wrong, make it #7F77DD and increase the font size to 16px"), and you refine. Each round gets closer. Three specific iterations beat one perfect mega-prompt.</div>
+<div class="analogy-card"><div class="analogy-label">Marketing connection</div>
+<div class="analogy-text">You already write briefs for designers and copywriters. Prompting AI is the same skill — you're just briefing a very fast, very literal collaborator who needs more detail than a human would. The better your brief, the better the output. Everything you know about writing creative briefs transfers directly.</div></div>
+${nav2('1g','2b','','Next: Build your first page')}`;
+}
+
+function cFirstPage(l,ph){ return lessonHead(l,ph)+`
+<div class="prose">This is the lesson where you stop reading and start building. You're going to describe something in plain English, and together we'll generate a working webpage that you'll publish live.</div>
+<div class="divider"></div>
+<div class="section-label">What you'll build</div>
+<div class="analogy-card"><div class="analogy-label">Your brief</div>
+<div class="analogy-text">A simple one-page "about" for your learning project. It should introduce what you're building, why, and have a link to your learning app. Think of it as a cover page for your whole program. Something you could actually show your team.</div></div>
+<div class="divider"></div>
+<div class="section-label">The process</div>
+<div class="steps-flow">
+${stepH(1,'#1D9E75','#E1F5EE','Brief','Write what you want in plain English','Open a new chat with Claude. Describe your page: what it's for, who reads it, what sections it needs, what colors/style you want. Use the strong prompt format from lesson 2a.','Don\'t worry about being "technical." Just be specific.',false)}
+${stepH(2,'#7F77DD','#EEEDFE','Generate','Get your first version','Claude will produce a full HTML file. Copy it, save it as a new file (e.g. <code>about.html</code>), open it in your browser. Does it look right?','First drafts are starting points, not final answers.',false)}
+${stepH(3,'#D85A30','#FAECE7','Iterate','Refine with specific feedback','Tell Claude exactly what to change. "The heading is too big." "Add a button that links to my app." "Make the background off-white like #F7F5F0." One change at a time.','Specific feedback = better results. Every time.',false)}
+${stepH(4,'#378ADD','#E6F1FB','Deploy','Upload it to your GitHub repo','Upload your <code>about.html</code> to your <code>tech-ai-learning-app</code> repository. It will be live at your GitHub Pages URL + /about.html','You\'ve shipped your second page.',true)}
+</div>
+<div class="analogy-card"><div class="analogy-label">The key lesson here</div>
+<div class="analogy-text">You are the product thinker. Claude is the implementation layer. Your job is never to write code from scratch — it's to know what you want, describe it clearly, review the output critically, and direct the next iteration. That's a real and valuable skill, and it's exactly what senior people in tech do.</div></div>
+<div class="mark-done-wrap">
+  <button class="btn primary" onclick="markDone()">Mark complete — I built my page</button>
+  <button class="btn" onclick="openLesson('2c')">Next lesson →</button>
+</div>`;
+}
+
+function cReadCode(l,ph){ return lessonHead(l,ph)+`
+<div class="prose">AI will generate a lot of code for you. You don't need to write it — but you do need to be able to read it well enough to know if it's doing what you asked, spot obvious problems, and direct improvements.</div>
+<div class="prose" style="margin-top:10px">This lesson is about building your code literacy — the ability to read unfamiliar code with enough confidence to act on it.</div>
+<div class="divider"></div>
+<div class="section-label">The three questions to ask any code</div>
+<div class="concept-grid" style="grid-template-columns:1fr">
+  <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">1. What is this file trying to do?</div><div class="concept-def">Read the top-level structure. Is it HTML? JavaScript? What does the overall shape tell you about its purpose? Don't read line by line — read like a document, skimming for the big picture first.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">2. What are the main sections?</div><div class="concept-def">HTML has a head and body. JavaScript has functions. CSS has selectors. Find the sections and label them mentally. Comments (lines starting with // or &lt;!-- --&gt;) are often signposts written for exactly this purpose.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">3. Does anything look obviously wrong?</div><div class="concept-def">Unclosed tags. Missing brackets. A function that's called but never defined. You don't need to be an expert — just look for structural weirdness. If something feels off, ask Claude "is this correct, and why?"</div></div>
+</div>
+<div class="divider"></div>
+<div class="section-label">Reading a real snippet</div>
+<div class="code-block" style="font-size:12px;line-height:1.9">
+<span style="color:#6B6860">// This function sends form data to our backend</span><br>
+function <span style="color:#7F77DD">submitForm</span>() {<br>
+&nbsp;&nbsp;const email = <span style="color:#1D9E75">document</span>.getElementById(<span style="color:#EF9F27">'email'</span>).value;<br>
+&nbsp;&nbsp;<span style="color:#1D9E75">fetch</span>(<span style="color:#EF9F27">'/api/subscribe'</span>, {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;method: <span style="color:#EF9F27">'POST'</span>,<br>
+&nbsp;&nbsp;&nbsp;&nbsp;body: <span style="color:#1D9E75">JSON</span>.stringify({ email })<br>
+&nbsp;&nbsp;});<br>
+}<br>
+<span class="code-comment">grab email field   send to backend   as JSON data</span>
+</div>
+<div class="prose">Even without knowing JavaScript deeply, you can read this: "get the email, send it somewhere, as a POST request." If AI generated this and you wanted to also send a name field, you could describe exactly what to change.</div>
+<div class="analogy-card"><div class="analogy-label">The skill you're actually building</div>
+<div class="analogy-text">You don't need to be a developer to work effectively with code. You need to be a good editor — able to read a draft, understand its intent, and give precise feedback. Great editors don't write the book, but a bad editor produces a bad book. Be a great editor of AI-generated code.</div></div>
+${nav2('2b','2d','','Next: When AI gets it wrong')}`;
+}
+
+function cAIWrong(l,ph){ return lessonHead(l,ph)+`
+<div class="prose">AI is a remarkably capable collaborator — but it's also confidently wrong, sometimes. It hallucinates functions that don't exist, misunderstands your requirements, generates code that looks right but doesn't work, and occasionally forgets something you told it three messages ago.</div>
+<div class="prose" style="margin-top:10px">Knowing how to handle this is as important as knowing how to prompt well in the first place.</div>
+<div class="divider"></div>
+<div class="section-label">The most common AI mistakes</div>
+<div class="concept-grid" style="grid-template-columns:1fr 1fr">
+  <div class="concept-card"><div class="concept-term" style="background:#FAECE7;color:#4A1B0C">Confident hallucination</div><div class="concept-def">AI invents a library, function, or API that doesn't exist — and sounds completely certain. Always test code before shipping it. If it references something unfamiliar, Google it.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#FBEAF0;color:#4B1528">Scope drift</div><div class="concept-def">You asked for a simple button. AI gave you a full component system with 200 lines of code. AI often over-engineers. Add "keep it simple" and "minimal code" to your prompts.</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#EEEDFE;color:#3C3489">Context amnesia</div><div class="concept-def">In a long conversation, AI forgets earlier requirements. If behavior changes mid-thread, restate your constraints: "Remember: no external libraries, single HTML file."</div></div>
+  <div class="concept-card"><div class="concept-term" style="background:#E1F5EE;color:#085041">Technically correct, actually wrong</div><div class="concept-def">The code runs without errors but doesn't do what you wanted. This happens when your prompt was ambiguous. Be more specific — or show AI the output and say "this is wrong because..."</div></div>
+</div>
+<div class="divider"></div>
+<div class="section-label">How to steer AI back on track</div>
+<div class="steps-flow">
+${stepH(1,'#7F77DD','#EEEDFE','Describe the symptom','Tell AI what's wrong specifically','"The button doesn\'t change color when I click it." Not: "it\'s broken." Specific symptoms get specific fixes.','Vague feedback = vague fixes.',false)}
+${stepH(2,'#1D9E75','#E1F5EE','Show the evidence','Paste the error message or wrong output','Error messages look scary but are incredibly useful. Paste them directly. AI is very good at reading error messages and fixing the root cause.','Error messages are clues, not failures.',false)}
+${stepH(3,'#D85A30','#FAECE7','Restate constraints','Remind AI of what matters','"Remember this must be a single HTML file with no external libraries. Now fix just the button color issue." Narrow the scope explicitly.','"Just fix X, don\'t change anything else."',false)}
+${stepH(4,'#378ADD','#E6F1FB','Start fresh if needed','New conversation, same goal','If a thread gets too tangled, start a new chat. Paste in your best working version and say "starting from this, I need to add X." Clean context = cleaner output.','A fresh start is not a failure.',true)}
+</div>
+<div class="analogy-card"><div class="analogy-label">The right mental model</div>
+<div class="analogy-text">Think of AI like a brilliant but very literal new hire who's brilliant at execution and terrible at reading your mind. They need clear briefs, specific feedback, and occasional reminders of the big picture. The better you get at giving those, the fewer mistakes you'll see — and the faster you'll fix the ones that happen.</div></div>
+${nav2('2c','2e','','Take the Phase 2 quiz')}`;
+}
+
+function cQuiz2(l,ph){ return lessonHead(l,ph)+`
+<div class="prose" style="margin-bottom:20px">Six questions on Phase 2. These cover prompting, reading code, and working with AI as a collaborator.</div>
+
+<div class="quiz-block">
+<div class="quiz-q">1. What's the main difference between prompting AI for chat vs prompting AI to build something?</div>
+<div class="quiz-options">
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,1)"><span class="quiz-letter">A</span>Building prompts need to be shorter and simpler</button>
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,1)"><span class="quiz-letter">B</span>Building prompts need context, specifics, constraints, and desired format</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,1)"><span class="quiz-letter">C</span>There's no real difference — good prompts work for both</button>
+</div>
+<div class="quiz-feedback ok" id="fb1ok">Exactly. Builder prompts are briefs — context, specifics, constraints, format. The more precise, the better the output.</div>
+<div class="quiz-feedback ko" id="fb1ko">Builder prompts need a full brief: what it's for, exactly what you want, what it must NOT do, and what format the output should be in.</div>
+</div>
+
+<div class="quiz-block">
+<div class="quiz-q">2. AI generates 300 lines of code when you asked for a simple button. What's the best response?</div>
+<div class="quiz-options">
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,2)"><span class="quiz-letter">A</span>Use it anyway — more code means more features</button>
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,2)"><span class="quiz-letter">B</span>Ask AI to simplify, and add "minimal code, no over-engineering" to future prompts</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,2)"><span class="quiz-letter">C</span>Start from scratch with a different AI tool</button>
+</div>
+<div class="quiz-feedback ok" id="fb2ok">Right. AI over-engineers by default. "Keep it simple" and "minimal code" are powerful constraints to add to your prompts.</div>
+<div class="quiz-feedback ko" id="fb2ko">AI tends to over-engineer. Ask it to simplify, and add constraints like "keep it minimal, under 50 lines" to prevent it next time.</div>
+</div>
+
+<div class="quiz-block">
+<div class="quiz-q">3. When reading unfamiliar code, what should you do first?</div>
+<div class="quiz-options">
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,3)"><span class="quiz-letter">A</span>Read every line carefully from top to bottom</button>
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,3)"><span class="quiz-letter">B</span>Read for the big picture first — what is this file trying to do overall?</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,3)"><span class="quiz-letter">C</span>Look for errors before trying to understand it</button>
+</div>
+<div class="quiz-feedback ok" id="fb3ok">Exactly. Skim for structure and intent first. Then zoom in on the sections that matter to your change.</div>
+<div class="quiz-feedback ko" id="fb3ko">Start with the big picture — what is this trying to do? Then find the sections, then look for problems. Top-to-bottom line reading is slow and tiring.</div>
+</div>
+
+<div class="quiz-block">
+<div class="quiz-q">4. AI gives you code that runs without errors but doesn't do what you wanted. What happened?</div>
+<div class="quiz-options">
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,4)"><span class="quiz-letter">A</span>AI made a technical mistake in the code</button>
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,4)"><span class="quiz-letter">B</span>Your prompt was probably ambiguous — AI built what it understood, not what you meant</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,4)"><span class="quiz-letter">C</span>The code is actually correct — you misread the requirements</button>
+</div>
+<div class="quiz-feedback ok" id="fb4ok">Yes. "Technically correct, actually wrong" almost always means an ambiguous brief. Show AI the output and say exactly what's wrong about it.</div>
+<div class="quiz-feedback ko" id="fb4ko">If it runs but does the wrong thing, the prompt was ambiguous. AI built what it understood. Show it the output and say specifically what's wrong.</div>
+</div>
+
+<div class="quiz-block">
+<div class="quiz-q">5. Halfway through a long AI conversation, it starts ignoring a constraint you set at the start. What do you do?</div>
+<div class="quiz-options">
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,5)"><span class="quiz-letter">A</span>Restate the constraint explicitly: "Remember: single HTML file, no external libraries"</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,5)"><span class="quiz-letter">B</span>Give up — AI can't hold context in long conversations</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,5)"><span class="quiz-letter">C</span>Start over from a new conversation immediately</button>
+</div>
+<div class="quiz-feedback ok" id="fb5ok">Exactly right. AI has context amnesia in long threads. Restating constraints explicitly usually snaps it back. Start fresh only if the thread is totally derailed.</div>
+<div class="quiz-feedback ko" id="fb5ko">Restate the constraint clearly. "Remember: X must apply. Now fix just Y." AI context amnesia is normal — restating is the fix, not giving up.</div>
+</div>
+
+<div class="quiz-block">
+<div class="quiz-q">6. What's your role when using AI to build something?</div>
+<div class="quiz-options">
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,6)"><span class="quiz-letter">A</span>To write as much of the code as possible yourself</button>
+  <button class="quiz-opt" data-correct="false" onclick="answer(this,6)"><span class="quiz-letter">B</span>To let AI decide what to build based on minimal input</button>
+  <button class="quiz-opt" data-correct="true" onclick="answer(this,6)"><span class="quiz-letter">C</span>To direct, review, and iterate — you are the product thinker, AI is the implementation layer</button>
+</div>
+<div class="quiz-feedback ok" id="fb6ok">Perfectly put. You bring the vision, judgment, and taste. AI brings the speed and execution. That division is the whole game.</div>
+<div class="quiz-feedback ko" id="fb6ko">Your job is to direct: know what you want, brief AI clearly, review the output critically, and iterate. That's a real skill — and it's yours.</div>
+</div>
+
+<div class="mark-done-wrap">
+  <button class="btn primary" onclick="markDone()">Complete Phase 2 ✓</button>
+  <button class="btn" onclick="openLesson('3a')">Start Phase 3 →</button>
+</div>`;
+}
+
+function cSoon(l,ph){ return lessonHead(l,ph)+`
+<div class="placeholder-wrap">
+  <div class="placeholder-icon" style="background:${ph.bg};color:${ph.color}">${ph.id}</div>
+  <div style="font-family:'Instrument Serif',serif;font-size:22px;color:var(--text);margin-bottom:10px;line-height:1.3">Coming soon</div>
+  <div style="font-size:14px;color:var(--text-muted);line-height:1.65;margin-bottom:22px">This lesson is being written as you progress through the program. Complete earlier phases and check back — content is added regularly.</div>
+  <button class="btn primary" onclick="openLesson('1a')">Back to the start</button>
+</div>`;}
+
+/* ── WELCOME / LOGIN ── */
 function showWelcome(){
+  activeLesson=null;
   document.getElementById('topbar-bc').innerHTML='Welcome';
   document.getElementById('mark-btn').style.display='none';
   document.getElementById('content-area').innerHTML=`
-    <div class="welcome">
-      <h1 class="welcome-hero">From zero to<br><em>builder.</em></h1>
-      <div class="welcome-body">You're a marketing pro who wants to understand tech, use AI to build real things, and ship an internal tool for your team. This 10-week program gets you there — one lesson at a time, no prior experience needed. Your progress is saved automatically.</div>
-      <div class="welcome-phases">
-        ${phases.map(ph=>`
-          <div class="welcome-phase" style="border-left:3px solid ${ph.color}" onclick="openLesson('${ph.lessons[0].id}')">
-            <div class="wp-num">Phase ${ph.id} &middot; ${ph.weeks}</div>
-            <div class="wp-name">${ph.title}</div>
-          </div>`).join('')}
+  <div class="welcome">
+    <h1 class="welcome-hero">From zero to<br><em>builder.</em></h1>
+    <div class="welcome-body">A 10-week program for a marketing pro who wants to understand tech, use AI to build real things, and ship an internal tool for your team. No prior experience needed.</div>
+
+    <div class="login-card">
+      <div class="login-label">Save your progress across devices</div>
+      <div class="login-row">
+        <input class="login-input" id="username-input" type="text" placeholder="Choose a username (e.g. vero2024)" value="${currentUser}" maxlength="30">
+        <button class="btn primary" onclick="handleLogin()">Save</button>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn primary" onclick="openLesson('1a')">Begin Phase 1 →</button>
-      </div>
-    </div>`;
+      <div class="login-hint">Pick any username — no password needed. Use the same name on any device to restore your progress.</div>
+      <div class="login-status ${currentUser?'ok':''}" id="login-status">${currentUser?'Progress linked to: '+currentUser:''}</div>
+    </div>
+
+    <div class="welcome-phases">
+      ${phases.map(ph=>`
+        <div class="welcome-phase" style="border-left:3px solid ${ph.color}" onclick="openLesson('${ph.lessons[0].id}')">
+          <div class="wp-num">Phase ${ph.id} &middot; ${ph.weeks}</div>
+          <div class="wp-name">${ph.title}</div>
+        </div>`).join('')}
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn primary" onclick="openLesson('1a')">Begin Phase 1 →</button>
+      <button class="btn" onclick="openLesson('${getFirstIncomplete()}')">${completed.size>0?'Continue where I left off →':'Start learning →'}</button>
+    </div>
+  </div>`;
+}
+
+function getFirstIncomplete(){
+  for(const p of phases) for(const l of p.lessons) if(!completed.has(l.id)) return l.id;
+  return '1a';
+}
+
+function handleLogin(){
+  const val = document.getElementById('username-input').value;
+  if(!val.trim()){return;}
+  const user = loadUser(val);
+  const status = document.getElementById('login-status');
+  status.className='login-status ok';
+  status.textContent='Progress linked to: '+user;
 }
 
 renderSidebar();
